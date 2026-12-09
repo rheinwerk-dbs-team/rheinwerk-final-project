@@ -4,6 +4,8 @@ HSBI Databases final project. The factory, specifications, and records are ficti
 
 **The question:** can the existing line deliver 600 accepted aluminium housings per 450-minute shift? If not, which change should the team test first?
 
+[Read the full project storyline and the 14 slide titles](docs/STORYLINE.md).
+
 ## Team
 
 | Member | Part | Slides | Focus |

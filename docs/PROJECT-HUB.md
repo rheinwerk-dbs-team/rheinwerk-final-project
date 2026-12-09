@@ -6,6 +6,8 @@ This is the shared project hub. Each member can link to it from their own portfo
 
 RheinWerk needs 600 accepted aluminium housings per 450-minute shift on its existing line. Which change should the team test first, and does it reach 600?
 
+[Read the full storyline, from the contract through the production decision](STORYLINE.md).
+
 ## Shared code
 
 - [Pilot generator, loader and report](../pilot/pilot.py)
