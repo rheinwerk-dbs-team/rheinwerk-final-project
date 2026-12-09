@@ -11,7 +11,7 @@ HSBI Databases final project. The factory, specifications, and records are ficti
 | Presenter | Part and module | Slides | Focus |
 | --- | --- | --- | --- |
 | Nassar | Part 1 · Module 1 | 1–2 (+ backup) | Target, pilot generation, SQLite load, the 293 of 600 result |
-| Lyon | Part 2 · Module 2 | 3–4 | Traces: proto-02, pilot-0001, pilot-0600 |
+| Lyon | [Part 2 · Module 2](docs/MODULE-02-TRACEABILITY.md) | 3–4 | Trace a prototype test, a rejected pilot part, and a part still in the queue |
 | Mohamed | Part 3 · Module 3 | 5–6 | Bottleneck (226 waiting), benchmark and index |
 | Gaber | Part 4 · Module 4 | 7–8 | Integrity demo, replay, action audit |
 | Adam | Part 5 · Module 5 | 9–10 | Normalised records, reporting copy |
