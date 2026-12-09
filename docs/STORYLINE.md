@@ -34,17 +34,17 @@ Machining had the biggest queue. Besides the 226 waiting, one housing was in mac
 
 ## How the seven parts tell one story
 
-Six presenters cover 14 slides. The sixth presenter covers Parts 6 and 7 so the reporting experiment leads into the storage and production decisions.
+Six presenters cover 14 slides. Mahmoud covers Parts 6 and 7 so the reporting experiment leads into the storage and production decisions.
 
-| Part | Slide titles | What we show |
-| --- | --- | --- |
-| 1 · Module 1 | 1. New Part, Existing Production Line<br>2. One Pilot Shift in SQLite | Introduce the contract and rebuild the simulated baseline. |
-| 2 · Module 2 | 3. Part History and Quality Data<br>4. Prototype and Pilot Testing | Follow individual specimens using IDs and show pass, fail, and pending results. |
-| 3 · Module 3 | 5. The Bottleneck Query<br>6. Index and Input Checks | Use a parameterised SQL query to locate the queue. Compare SQLite query plans, timings, and results with and without the index. |
-| 4 · Module 4 | 7. Rules Enforced by SQLite<br>8. Import Replay and Recovery | Replay an import, show how SQLite rejects an invalid batch, and trace the status of an improvement action. |
-| 5 · Module 5 | 9. Normalized Production Records<br>10. Live Query and Reporting Copy | Keep source records in related tables. Build a reporting copy with one row per shift and station, and check its results and refresh cost. |
-| 6 · Module 6a | 11. Parquet Export for Production History<br>12. Historical Reporting in DuckDB | Compare the same historical results in SQLite and DuckDB. Record read times, export time, and file sizes. |
-| 7 · Module 6b | 13. Storage Choices for the Pilot<br>14. Pilot Comparison and Decision | Explain the role of SQLite for lookups and updates. Use the reporting measurements to decide whether to keep Parquet, then compare the production trials. |
+| Part | Presenter | Slide titles | What we show |
+| --- | --- | --- | --- |
+| 1 · Module 1 | Nassar | 1. New Part, Existing Production Line<br>2. One Pilot Shift in SQLite | Introduce the contract and rebuild the simulated baseline. |
+| 2 · Module 2 | Lyon | 3. Part History and Quality Data<br>4. Prototype and Pilot Testing | Follow individual specimens using IDs and show pass, fail, and pending results. |
+| 3 · Module 3 | Mohamed | 5. The Bottleneck Query<br>6. Index and Input Checks | Use a parameterised SQL query to locate the queue. Compare SQLite query plans, timings, and results with and without the index. |
+| 4 · Module 4 | Gaber | 7. Rules Enforced by SQLite<br>8. Import Replay and Recovery | Replay an import, show how SQLite rejects an invalid batch, and trace the status of an improvement action. |
+| 5 · Module 5 | Adam | 9. Normalized Production Records<br>10. Live Query and Reporting Copy | Keep source records in related tables. Build a reporting copy with one row per shift and station, and check its results and refresh cost. |
+| 6 · Module 6a | Mahmoud | 11. Parquet Export for Production History<br>12. Historical Reporting in DuckDB | Compare the same historical results in SQLite and DuckDB. Record read times, export time, and file sizes. |
+| 7 · Module 6b | Mahmoud | 13. Storage Choices for the Pilot<br>14. Pilot Comparison and Decision | Explain the role of SQLite for lookups and updates. Use the reporting measurements to decide whether to keep Parquet, then compare the production trials. |
 
 The database benchmarks measure how quickly the team can get answers from the data. The production trials measure what happens to the simulated line when a setting changes. [Part 1 slides and demo evidence](../presentation/part-1)
 

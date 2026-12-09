@@ -51,14 +51,14 @@ Check: 293 + 79 + 228 = 600.
 
 ## Presenters
 
-| Member | Part | Slides | Focus |
+| Presenter | Part and module | Slides | Focus |
 | --- | --- | --- | --- |
-| 1 | Part 1 | 1–2 | Target, pilot generation, the 293 of 600 result |
-| 2 | Part 2 | 3–4 | Traces: proto-02 (fit fail), pilot-0001, pilot-0600 |
-| 3 | Part 3 | 5–6 | Bottleneck (226 waiting), benchmark and index |
-| 4 | Part 4 | 7–8 | Integrity demo, replay, action audit |
-| 5 | Part 5 | 9–10 | Normalised records, reporting copy |
-| 6 | Parts 6–7 | 11–14 | Parquet and DuckDB, storage choice, trial comparison and decision |
+| Nassar | Part 1 · Module 1 | 1–2 | Target, pilot generation, the 293 of 600 result |
+| Lyon | Part 2 · Module 2 | 3–4 | Traces: proto-02 (fit fail), pilot-0001, pilot-0600 |
+| Mohamed | Part 3 · Module 3 | 5–6 | Bottleneck (226 waiting), benchmark and index |
+| Gaber | Part 4 · Module 4 | 7–8 | Integrity demo, replay, action audit |
+| Adam | Part 5 · Module 5 | 9–10 | Normalised records, reporting copy |
+| Mahmoud | Parts 6–7 · Modules 6a and 6b | 11–14 | Parquet and DuckDB, storage choice, trial comparison and decision |
 
 ## Still open
 
