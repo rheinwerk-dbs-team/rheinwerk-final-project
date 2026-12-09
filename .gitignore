@@ -1,0 +1,5 @@
+*.db
+*.db-journal
+my-pilot*/
+__pycache__/
+.venv/
