@@ -1,0 +1,17 @@
+<section id="pilot-shift" data-transition="fade">
+<p class="eyebrow">Part 1 · Module 1</p>
+<h2>One Pilot Shift in SQLite</h2>
+<div class="steps">
+<div class="step"><h3>1. generate</h3><p>Python creates the synthetic shift from seed 42.</p></div>
+<div class="step"><h3>2. load</h3><p>The data is loaded into SQLite as <code>pilot.db</code>.</p></div>
+<div class="step"><h3>3. report</h3><p>A station report summarises releases, outcomes and waiting.</p></div>
+</div>
+<div class="results">
+<div class="stat"><div class="num">293</div><div class="label">Accepted</div></div>
+<div class="stat warn"><div class="num">79</div><div class="label">Rejected</div></div>
+<div class="stat"><div class="num">228</div><div class="label">Unfinished at cutoff</div></div>
+</div>
+<p class="lede">Of 600 releases, 226 parts are still waiting at machining, with an average wait of 84.59 minutes. That is the bottleneck Part 3 analyses.</p>
+<p class="footer">Verified run: <code>pilot.py report</code>, seed 42, shift pilot-01. 293 + 79 + 228 = 600. Shortfall against target: 307.</p>
+<aside>Show the terminal output of the report next to these numbers. Then show the trace for pilot-0001: it passes width (50,019 µm) and fails fit (183 µm, limit 80 to 160).</aside>
+</section>

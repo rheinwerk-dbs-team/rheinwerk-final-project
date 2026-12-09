@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#1e1e1e;font-family:'DejaVu Sans Mono',Consolas,monospace;color:#d4d4d4}
+    .bar{background:#2d2d2d;padding:10px 18px;font-size:15px;color:#9da5b4;border-bottom:1px solid #111}
+    pre{margin:0;padding:22px 26px;font-size:17px;line-height:1.45;white-space:pre}
+    .k{color:#c586c0}.s{color:#ce9178}.c{color:#6a9955}.n{color:#b5cea8}.f{color:#dcdcaa}</style><div class=bar>pilot/pilot.py — loader (load, bound parameters)</div><pre>def load(directory, database):
+    quality_files = set(QUALITY_COLUMNS) - set(COLUMNS)
+    has_quality = any((directory / f&quot;{name}.csv&quot;).exists() for name in quality_files)
+    if has_quality and (directory / &quot;inspection.csv&quot;).exists():
+        raise ValueError(&quot;Choose a data directory containing only one pilot format.&quot;)
+    tables = QUALITY_COLUMNS if has_quality else COLUMNS
+    records = {name: list(read_rows(directory, name, columns)) for name, columns in tables.items()}
+    if len(records[&quot;shift&quot;]) != 1 or not records[&quot;part&quot;]:
+        raise ValueError(&quot;Expected one shift with at least one part&quot;)
+    database.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(database)) as conn:
+        conn.execute(&quot;PRAGMA foreign_keys = ON&quot;)
+        schema = Path(__file__).with_name(&quot;schema.sql&quot;).read_text(encoding=&quot;utf-8&quot;)
+        if has_quality:
+            schema += &quot;\n&quot; + Path(__file__).with_name(&quot;quality.sql&quot;).read_text(encoding=&quot;utf-8&quot;)
+        with conn:
+            conn.executescript(&quot;BEGIN IMMEDIATE;\n&quot; + schema)
+            existing = conn.execute(&quot;SELECT COUNT(*) FROM shift&quot;).fetchone()[0]
+            if existing and has_quality != has_quality_records(conn):
+                raise ValueError(&quot;This database uses a different pilot format. Choose a new file.&quot;)
+            for name, columns in tables.items():
+                fields = &quot;, &quot;.join(columns)
+                if existing:
+                    stored = conn.execute(f&quot;SELECT {fields} FROM {name}&quot;).fetchall()
+                    if sorted(stored, key=repr) != sorted(records[name], key=repr):
+                        raise ValueError(&quot;This database contains a different pilot. Choose a new file.&quot;)
+                else:
+                    placeholders = &quot;, &quot;.join(&quot;?&quot; for _ in columns)
+                    conn.executemany(f&quot;INSERT INTO {name} ({fields}) VALUES ({placeholders})&quot;, records[name])
+            if has_quality:
+                validate_quality(conn)
+    print(&quot;Identical import verified. No rows added.&quot; if existing else f&quot;Loaded pilot into {database}&quot;)
+</pre>

@@ -1,0 +1,11 @@
+<section id="code-sql" data-transition="fade">
+<p class="eyebrow">Part 1 · Code and SQL</p>
+<h2>Python loads, SQLite enforces</h2>
+<div style="display:flex;gap:48px;margin-top:40px">
+<img src="/_blob/187cda2cb470a2b34289af484c69ed74" alt="Loader code: load function with bound parameters and a transaction" style="width:820px;height:auto;border-radius:8px">
+<img src="/_blob/197efdb60e24c61b682a8367a3656247" alt="schema.sql: tables with CHECK constraints and a generated result column" style="width:820px;height:auto;border-radius:8px">
+</div>
+<p class="lede">Values go in with <code>?</code> placeholders, inside one transaction. Foreign keys are on, and CHECK rules reject impossible times such as a start before arrival.</p>
+<p class="footer">Source: pilot/pilot.py load(), pilot/schema.sql.</p>
+<aside>Point out the three things SQLite enforces: the foreign keys, the CHECK rules, and the generated pass or fail column.</aside>
+</section>

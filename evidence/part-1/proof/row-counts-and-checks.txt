@@ -1,0 +1,31 @@
+== Row counts
+shift              1
+part               600
+operation          2240
+downtime           2
+product_revision   1
+test_spec          2
+specimen           603
+test_measurement   751
+inspection         0
+
+== Foreign key check (empty = none broken)
+[]
+
+== Schema (tables and views)
+table downtime
+table inspection
+table operation
+table part
+table product_revision
+table shift
+table specimen
+table test_measurement
+table test_spec
+view specimen_outcome
+view test_outcome
+
+== Bound-parameter query: parts waiting at machining (station=? , finished IS NULL)
+params ('machining',) -> 227
+
+== Bound-parameter query: width outcome by part (first 3 inspected)

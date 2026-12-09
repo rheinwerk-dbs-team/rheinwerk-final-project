@@ -1,0 +1,7 @@
+pilot-0001 | housing-A | pilot | quality: fail
+  fit: 183 um | limits 80 to 160 um | fail
+  width: 50019 um | limits 49900 to 50100 um | pass
+  preparation: arrived 0s, started 0s, finished 24s
+  machining: arrived 24s, started 24s, finished 86s
+  assembly: arrived 86s, started 86s, finished 120s
+  inspection: arrived 120s, started 120s, finished 143s

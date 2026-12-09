@@ -1,6 +1,6 @@
 # RheinWerk Components: Production Line Project (team repo)
 
-HSBI Databases final project. A synthetic simulation: all company details, specifications and records are fictional.
+HSBI Databases final project. The factory, specifications, and records are fictional. This repository brings together the team's shared code, evidence, and slides.
 
 **The question:** can the existing line deliver 600 accepted aluminium housings per 450-minute shift? If not, which change should the team test first?
 
@@ -15,7 +15,7 @@ HSBI Databases final project. A synthetic simulation: all company details, speci
 | @TODO-member-5 | Part 5 | 9–10 | Normalised records, reporting copy |
 | @TODO-member-6 | Parts 6–7 | 11–14 | Parquet and DuckDB, storage choice, trial comparison and decision |
 
-Replace the placeholders with GitHub usernames once everyone has joined. Contribution statements go in `docs/contributions.md`, and each member names their own part.
+The team will add GitHub usernames and actual contributions as assignments are confirmed.
 
 ## Run the baseline (Python 3.14, standard library only)
 
@@ -24,7 +24,15 @@ Replace the placeholders with GitHub usernames once everyone has joined. Contrib
     python pilot/pilot.py report my-pilot/pilot.db
     python pilot/pilot.py trace my-pilot/pilot.db pilot-0001
 
-Expected output: `docs/expected-report-pilot-01.txt`. Verified on Python 3.14.6 (`docs/run-report-py314.txt`).
+The baseline produced 293 accepted parts out of 600 and 226 still waiting at machining. [Expected output](docs/expected-report-pilot-01.txt) · [Teammate's Python 3.14.6 run](docs/run-report-py314.txt).
+
+## Part 1 work
+
+- [Project hub and baseline definitions](docs/PROJECT-HUB.md)
+- [Input CSVs and executed reports](evidence/part-1)
+- [Replay and reproducibility checks](evidence/part-1/proof)
+- [Screenshots](evidence/part-1/screenshots)
+- [Presentation PDF and slide source](presentation/part-1)
 
 ## Shared rules
 
@@ -45,5 +53,5 @@ Expected output: `docs/expected-report-pilot-01.txt`. Verified on Python 3.14.6 
 ## Status
 
 - Part 1: baseline generated, loaded and verified on Python 3.14.6.
-- Parts 2–7: not started in this repo.
+- Parts 2–7: team work is tracked in their own branches and evidence as it is shared here.
 - Trials (faster machining, fixture change): not run yet.

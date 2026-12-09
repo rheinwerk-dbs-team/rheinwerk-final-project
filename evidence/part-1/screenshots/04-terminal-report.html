@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#1e1e1e;font-family:'DejaVu Sans Mono',Consolas,monospace;color:#d4d4d4}
+    .bar{background:#2d2d2d;padding:10px 18px;font-size:15px;color:#9da5b4;border-bottom:1px solid #111}
+    pre{margin:0;padding:22px 26px;font-size:17px;line-height:1.45;white-space:pre}
+    .k{color:#c586c0}.s{color:#ce9178}.c{color:#6a9955}.n{color:#b5cea8}.f{color:#dcdcaa}</style><div class=bar>Terminal — generate, load, report (seed 42)</div><pre>$ python pilot/pilot.py generate my-pilot --seed 42
+Generated 600 synthetic parts using seed 42 in my-pilot
+$ python pilot/pilot.py load my-pilot my-pilot/pilot.db
+Loaded pilot into my-pilot/pilot.db
+$ python pilot/pilot.py load my-pilot my-pilot/pilot.db   (replay)
+Identical import verified. No rows added.
+$ python pilot/pilot.py report my-pilot/pilot.db
+Synthetic shift pilot-01 | seed 42 | 450 min
+Released: 600 | Packed: 293 | Rejected: 79 | Unfinished: 228
+Accepted: 293/600 | Target shortfall: 307
+Recorded machining downtime: 14.0 min
+Station         Finished   Waiting   In process  Avg wait (min)
+preparation          600         0            0            0.00
+machining            373       226            1           84.59
+assembly             373         0            0            0.00
+inspection           373         0            0            0.00
+packing              293         0            1            0.00
+</pre>

@@ -1,6 +1,6 @@
 # RheinWerk Components: Project Hub
 
-This file lives in each member's portfolio. It points to the shared project and records the verified baseline. The project is a synthetic simulation. All company details, specifications and records are fictional.
+This is the shared project hub. Each member can link to it from their own portfolio and describe their contribution. The project uses fictional company details, specifications, and records.
 
 ## The question
 
@@ -8,19 +8,19 @@ RheinWerk needs 600 accepted aluminium housings per 450-minute shift on its exis
 
 ## Shared code
 
-- Pilot generator, loader and report: `FinalProject/pilot/pilot.py` (in the team's portfolio repo, `Gaber259/portifolio`)
-- Schema and test views: `FinalProject/pilot/schema.sql`, `FinalProject/pilot/quality.sql`
+- [Pilot generator, loader and report](../pilot/pilot.py)
+- [Production schema](../pilot/schema.sql) and [quality views](../pilot/quality.sql)
 
 ## Run the verified baseline
 
 Run from the repo root with Python 3.14 (the standard library is enough):
 
 ```
-python FinalProject/pilot/pilot.py generate my-pilot --seed 42
-python FinalProject/pilot/pilot.py load my-pilot my-pilot/pilot.db
-python FinalProject/pilot/pilot.py report my-pilot/pilot.db
-python FinalProject/pilot/pilot.py trace my-pilot/pilot.db proto-02
-python FinalProject/pilot/pilot.py trace my-pilot/pilot.db pilot-0001
+python pilot/pilot.py generate my-pilot --seed 42
+python pilot/pilot.py load my-pilot my-pilot/pilot.db
+python pilot/pilot.py report my-pilot/pilot.db
+python pilot/pilot.py trace my-pilot/pilot.db proto-02
+python pilot/pilot.py trace my-pilot/pilot.db pilot-0001
 ```
 
 ## Verified baseline (seed 42, shift pilot-01)

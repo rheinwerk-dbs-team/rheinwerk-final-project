@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#1e1e1e;font-family:'DejaVu Sans Mono',Consolas,monospace;color:#d4d4d4}
+    .bar{background:#2d2d2d;padding:10px 18px;font-size:15px;color:#9da5b4;border-bottom:1px solid #111}
+    pre{margin:0;padding:22px 26px;font-size:17px;line-height:1.45;white-space:pre}
+    .k{color:#c586c0}.s{color:#ce9178}.c{color:#6a9955}.n{color:#b5cea8}.f{color:#dcdcaa}</style><div class=bar>pilot/schema.sql — production tables and rules</div><pre>CREATE TABLE IF NOT EXISTS shift (
+    shift_id TEXT PRIMARY KEY NOT NULL,
+    duration_s INTEGER NOT NULL CHECK (duration_s &gt; 0),
+    target INTEGER NOT NULL CHECK (target &gt; 0),
+    seed INTEGER NOT NULL,
+    source TEXT NOT NULL CHECK (source = &#x27;synthetic&#x27;)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS part (
+    part_id INTEGER PRIMARY KEY,
+    shift_id TEXT NOT NULL REFERENCES shift(shift_id),
+    released_s INTEGER NOT NULL CHECK (released_s &gt;= 0)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS operation (
+    part_id INTEGER NOT NULL REFERENCES part(part_id),
+    station TEXT NOT NULL CHECK (station IN
+        (&#x27;preparation&#x27;, &#x27;machining&#x27;, &#x27;assembly&#x27;, &#x27;inspection&#x27;, &#x27;packing&#x27;)),
+    arrived_s INTEGER NOT NULL CHECK (arrived_s &gt;= 0),
+    started_s INTEGER CHECK (started_s &gt;= arrived_s),
+    finished_s INTEGER CHECK (finished_s IS NULL OR (started_s IS NOT NULL AND finished_s &gt; started_s)),
+    PRIMARY KEY (part_id, station)
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS downtime (
+    stop_id INTEGER PRIMARY KEY,
+    shift_id TEXT NOT NULL REFERENCES shift(shift_id),
+    station TEXT NOT NULL CHECK (station = &#x27;machining&#x27;),
+    starts_s INTEGER NOT NULL CHECK (starts_s &gt;= 0),
+    ends_s INTEGER NOT NULL CHECK (ends_s &gt; starts_s),
+    reason TEXT NOT NULL
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS inspection (
+    part_id INTEGER PRIMARY KEY REFERENCES part(part_id),
+    measured_s INTEGER NOT NULL CHECK (me</pre>

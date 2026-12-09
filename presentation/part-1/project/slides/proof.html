@@ -1,0 +1,27 @@
+<section id="proof" data-transition="fade">
+<p class="eyebrow">Part 1 · Proof</p>
+<h2>Checks that passed on the loaded database</h2>
+<div style="display:flex;gap:48px;margin-top:40px;align-items:flex-start">
+<div style="flex:1">
+<table style="font-size:26px;border-collapse:collapse;width:100%">
+<tr><th style="text-align:left;padding:8px">Table</th><th style="text-align:right;padding:8px">Rows</th></tr>
+<tr><td style="padding:8px">part</td><td style="text-align:right;padding:8px">600</td></tr>
+<tr><td style="padding:8px">operation</td><td style="text-align:right;padding:8px">2,240</td></tr>
+<tr><td style="padding:8px">downtime</td><td style="text-align:right;padding:8px">2</td></tr>
+<tr><td style="padding:8px">specimen</td><td style="text-align:right;padding:8px">603 (600 pilot + 3 prototypes)</td></tr>
+<tr><td style="padding:8px">test_measurement</td><td style="text-align:right;padding:8px">751</td></tr>
+</table>
+<ul style="font-size:26px;margin-top:32px;line-height:1.5">
+<li>Foreign key check: no broken references</li>
+<li>Replay of the same CSVs: “No rows added”</li>
+<li>Two fresh generations: identical CSV hashes</li>
+<li>Python 3.14.6: same report as the expected output</li>
+<li>Database file: 320 KB; load time: 0.07 s</li>
+<li>Machining query with a bound parameter: 227 = 226 waiting + 1 in process</li>
+</ul>
+</div>
+<img src="/_blob/b393713238a8012d6cef4a3d14dd8f3f" alt="Terminal output of the proof checks: row counts, foreign key check, schema" style="width:800px;height:auto;border-radius:8px">
+</div>
+<p class="footer">Sources: proof/row-counts-and-checks.txt, proof/replay.txt, proof/reproducibility.txt, run-report-py314.txt.</p>
+<aside>Note the inspection table is empty in this format: results come from the test_outcome view. Do not present it as data.</aside>
+</section>

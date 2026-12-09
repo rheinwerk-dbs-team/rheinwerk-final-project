@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#1e1e1e;font-family:'DejaVu Sans Mono',Consolas,monospace;color:#d4d4d4}
+    .bar{background:#2d2d2d;padding:10px 18px;font-size:15px;color:#9da5b4;border-bottom:1px solid #111}
+    pre{margin:0;padding:22px 26px;font-size:17px;line-height:1.45;white-space:pre}
+    .k{color:#c586c0}.s{color:#ce9178}.c{color:#6a9955}.n{color:#b5cea8}.f{color:#dcdcaa}</style><div class=bar>Proof — row counts, foreign keys, schema, bound-parameter query</div><pre>== Row counts
+shift              1
+part               600
+operation          2240
+downtime           2
+product_revision   1
+test_spec          2
+specimen           603
+test_measurement   751
+inspection         0
+
+== Foreign key check (empty = none broken)
+[]
+
+== Schema (tables and views)
+table downtime
+table inspection
+table operation
+table part
+table product_revision
+table shift
+table specimen
+table test_measurement
+table test_spec
+view specimen_outcome
+view test_outcome
+
+== Bound-parameter query: parts waiting at machining (station=? , finished IS NULL)
+params (&#x27;machining&#x27;,) -&gt; 227
+
+== Bound-parameter query: width outcome by part (first 3 inspected)
+</pre>

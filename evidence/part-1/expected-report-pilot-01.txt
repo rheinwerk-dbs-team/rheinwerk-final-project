@@ -1,0 +1,10 @@
+Synthetic shift pilot-01 | seed 42 | 450 min
+Released: 600 | Packed: 293 | Rejected: 79 | Unfinished: 228
+Accepted: 293/600 | Target shortfall: 307
+Recorded machining downtime: 14.0 min
+Station         Finished   Waiting   In process  Avg wait (min)
+preparation          600         0            0            0.00
+machining            373       226            1           84.59
+assembly             373         0            0            0.00
+inspection           373         0            0            0.00
+packing              293         0            1            0.00

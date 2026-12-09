@@ -1,0 +1,3 @@
+proto-02 | housing-A | prototype | quality: fail
+  fit: 171 um | limits 80 to 160 um | fail
+  width: 50020 um | limits 49900 to 50100 um | pass
