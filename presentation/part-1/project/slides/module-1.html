@@ -1,0 +1,12 @@
+<section id="module-1" data-transition="fade">
+<p class="eyebrow">Part 1 · Module 1</p>
+<h2>What Module 1 taught us</h2>
+<div class="steps">
+<div class="step"><h3>One file, no server</h3><p>SQLite keeps a whole database in one file. Module 1 telemetry: 172,800 readings in about 10 MB. The pilot database: 320 KB.</p></div>
+<div class="step"><h3>One fixed toolchain</h3><p>uv installed one pinned Python (3.14.8) and the course libraries. A check script confirmed them.</p></div>
+<div class="step"><h3>Bound parameters</h3><p>Rows go in through <code>?</code> placeholders, not joined text. The pilot loader uses the same placeholders.</p></div>
+<div class="step"><h3>A query can run and still be wrong</h3><p>An AI-written filter ran without errors but used 43,194 of 86,400 overnight rows, and the top machine changed. EXPLAIN QUERY PLAN showed a full table scan.</p></div>
+</div>
+<p class="footer">Sources: course portfolio, Module01 folder (telemetry-results.txt, uv-check-output.txt, load_telemetry.py, ai-check.md). Pilot loader: pilot/pilot.py.</p>
+<aside>Say which steps you ran yourself, and where an AI assistant helped with setup and checks. Do not claim the embedded vs client/server comparison: it is a Module 1 goal, but it has not been measured yet.</aside>
+</section>
