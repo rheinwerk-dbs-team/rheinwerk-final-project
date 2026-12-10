@@ -53,12 +53,32 @@ Check: 293 + 79 + 228 = 600.
 
 | Presenter | Part and module | Slides | Focus |
 | --- | --- | --- | --- |
-| Nassar | Part 1 · Module 1 | 1–2 | Target, pilot generation, the 293 of 600 result |
+| Nassar | [Part 1 · Module 1](#run-the-verified-baseline) | 1–2 | Target, pilot generation, the 293 of 600 result |
 | Lyon | [Part 2 · Module 2](MODULE-02-TRACEABILITY.md) | 3–4 | Trace a prototype test, a rejected pilot part, and a part still in the queue |
-| Mohamed | Part 3 · Module 3 | 5–6 | Bottleneck (226 waiting), benchmark and index |
-| Gaber | Part 4 · Module 4 | 7–8 | Integrity demo, replay, action audit |
-| Adam | Part 5 · Module 5 | 9–10 | Normalised records, reporting copy |
-| Mahmoud | Parts 6–7 · Modules 6a and 6b | 11–14 | Parquet and DuckDB, storage choice, trial comparison and decision |
+| Mohamed | [Part 3 · Module 3](#module-3) | 5–6 | Bottleneck (226 waiting), benchmark and index |
+| Gaber | [Part 4 · Module 4](#module-4) | 7–8 | Integrity demo, replay, action audit |
+| Adam | [Part 5 · Module 5](#module-5) | 9–10 | Normalised records, reporting copy |
+| Mahmoud | [Part 6 · Module 6a](#module-6a)<br>[Part 7 · Module 6b](#module-6b) | 11–14 | Parquet and DuckDB, storage choice, trial comparison and decision |
+
+## Module 3
+
+**Mohamed · Slides 5–6.** Start with Lyon's example of a part waiting at machining, then use the station report to show all 226 queued parts. For the index demo, use the same station query and data in SQLite with and without the candidate index. Save both query plans, measured timings, and a check that the results match. [Baseline station report](../evidence/part-1/report-pilot-01.txt)
+
+## Module 4
+
+**Gaber · Slides 7–8.** Load the same pilot twice to show that replay adds no rows. Use a disposable database for a rejected batch and check that its earlier writes rolled back. Show how an improvement action's status changes are recorded in its history when the action-tracking demo is ready. [Saved baseline replay](../evidence/part-1/proof/replay.txt)
+
+## Module 5
+
+**Adam · Slides 9–10.** Use the [ER diagram](media/module-02-erd.png) to show how the operating data separates parts, station visits, specifications, and readings. Build a reporting copy with one row per shift and station. Compare its results with the live query, then measure query and refresh time. [Production schema](../pilot/schema.sql) · [Quality schema](../pilot/quality.sql)
+
+## Module 6a
+
+**Mahmoud · Slides 11–12.** Export the same history used in Module 5 to Parquet. Check that the SQLite and DuckDB versions of the historical query return the same results. Record file sizes and query timings, with export time measured separately. [Module 5 reporting rows](#module-5)
+
+## Module 6b
+
+**Mahmoud · Slides 13–14.** Use a part lookup to explain SQLite's role in the pilot. Use the Module 6a benchmarks to assess whether a Parquet reporting copy is worth keeping. Compare the faster-machining and shorter-stop trials against seed 42, then report the change to test next and any remaining gap to 600. [Trial plan and decision criteria](STORYLINE.md#test-the-changes-and-reach-a-decision)
 
 ## Still open
 

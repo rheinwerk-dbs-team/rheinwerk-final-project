@@ -10,12 +10,12 @@ HSBI Databases final project. The factory, specifications, and records are ficti
 
 | Presenter | Part and module | Slides | Focus |
 | --- | --- | --- | --- |
-| Nassar | Part 1 · Module 1 | 1–2 (+ backup) | Target, pilot generation, SQLite load, the 293 of 600 result |
+| Nassar | [Part 1 · Module 1](docs/PROJECT-HUB.md#run-the-verified-baseline) | 1–2 (+ backup) | Target, pilot generation, SQLite load, the 293 of 600 result |
 | Lyon | [Part 2 · Module 2](docs/MODULE-02-TRACEABILITY.md) | 3–4 | Trace a prototype test, a rejected pilot part, and a part still in the queue |
-| Mohamed | Part 3 · Module 3 | 5–6 | Bottleneck (226 waiting), benchmark and index |
-| Gaber | Part 4 · Module 4 | 7–8 | Integrity demo, replay, action audit |
-| Adam | Part 5 · Module 5 | 9–10 | Normalised records, reporting copy |
-| Mahmoud | Parts 6–7 · Modules 6a and 6b | 11–14 | Parquet and DuckDB, storage choice, trial comparison and decision |
+| Mohamed | [Part 3 · Module 3](docs/PROJECT-HUB.md#module-3) | 5–6 | Bottleneck (226 waiting), benchmark and index |
+| Gaber | [Part 4 · Module 4](docs/PROJECT-HUB.md#module-4) | 7–8 | Integrity demo, replay, action audit |
+| Adam | [Part 5 · Module 5](docs/PROJECT-HUB.md#module-5) | 9–10 | Normalised records, reporting copy |
+| Mahmoud | [Part 6 · Module 6a](docs/PROJECT-HUB.md#module-6a)<br>[Part 7 · Module 6b](docs/PROJECT-HUB.md#module-6b) | 11–14 | Parquet and DuckDB, storage choice, trial comparison and decision |
 
 ## Run the baseline (Python 3.14, standard library only)
 
@@ -53,5 +53,6 @@ The baseline produced 293 accepted parts out of 600 and 226 still waiting at mac
 ## Status
 
 - Part 1: baseline generated, loaded and verified on Python 3.14.6.
-- Parts 2–7: team work is tracked in their own branches and evidence as it is shared here.
+- Part 2: ER diagram, trace commands and SQL audit are available in the [demo guide](docs/MODULE-02-TRACEABILITY.md).
+- Parts 3–7: the [presenter guides](docs/PROJECT-HUB.md#module-3) identify what to show and which evidence to save as the team shares its work.
 - Trials (faster machining, fixture change): not run yet.

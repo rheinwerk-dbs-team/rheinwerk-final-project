@@ -4,25 +4,91 @@ Lyon presents slides 3 and 4. In Module 1, Nassar shows that the pilot delivered
 
 ## Slide 3 — Part History and Quality Data
 
-Show how the same specimen ID brings together the part's revision, the required tests and the readings. For a pilot specimen, the part ID also links to the operation history.
+Follow the IDs from the station history on the production side to the inspection readings and limits on the quality side. [Download the diagram for the slide](media/module-02-erd.png).
 
 ```mermaid
-flowchart LR
-    R[Product revision] --> T[Required tests and limits]
-    R --> S[Specimen]
-    S --> M[Test measurements]
-    T --> M
-    S -->|Pilot part ID| P[Production part]
-    P --> O[Station operations]
+erDiagram
+    direction LR
+    shift ||..o{ part : releases
+    shift ||..o{ downtime : records
+    part ||--o{ operation : visits
+    part o|..o| specimen : "links by part_id"
+    product_revision ||--o{ test_spec : defines
+    product_revision ||..o{ specimen : "identifies design"
+    specimen ||--o{ test_measurement : "has readings"
+    test_spec ||..o{ test_measurement : "supplies limits"
+
+    shift {
+        text shift_id PK
+        int duration_s
+        int target
+        int seed
+        text source
+    }
+    part {
+        int part_id PK
+        text shift_id FK
+        int released_s
+    }
+    operation {
+        int part_id PK, FK
+        text station PK
+        int arrived_s
+        int started_s
+        int finished_s
+    }
+    downtime {
+        int stop_id PK
+        text shift_id FK
+        text station
+        int starts_s
+        int ends_s
+        text reason
+    }
+    product_revision {
+        text revision_id PK
+        text product_name
+    }
+    test_spec {
+        text revision_id PK, FK
+        text test_code PK
+        text unit
+        int lower_limit
+        int upper_limit
+    }
+    specimen {
+        text specimen_id PK
+        text revision_id FK
+        text phase
+        int part_id FK, UK
+    }
+    test_measurement {
+        text specimen_id PK, FK
+        text test_code PK, FK
+        text revision_id FK
+        int measured_s
+        int value
+    }
+
+    classDef production fill:#edf5ff,stroke:#37649b,color:#12243e
+    classDef quality fill:#e7f7ef,stroke:#288264,color:#11382c
+    class shift,part,operation,downtime production
+    class product_revision,test_spec,specimen,test_measurement quality
 ```
 
-- `product_revision` identifies `housing-A`. `test_spec` stores the width and fit limits for that revision. `test_measurement` stores each specimen's actual reading and when it was taken.
-- `specimen` identifies the test piece and whether it is a prototype or pilot piece. Only a pilot specimen links to a production `part`. `operation` records arrival, start and finish at each station that part reached.
-- `test_outcome` compares each reading with the correct limits. It uses a SQL `LEFT JOIN` so a required test with no reading still shows up as pending. `specimen_outcome` returns **fail** if any test fails, **pending** if a reading is missing and none has failed, and **pass** if all required tests pass. Production acceptance also requires packing by cutoff. [Quality SQL](../pilot/quality.sql) · [Baseline production schema](../pilot/schema.sql)
+Blue tables track production and green tables track quality. The diagram shows the tables used by the seed 42 pilot. `PK` identifies a row, `FK` links to another table, and `UK` means the linked part ID is unique. One shift can have many parts and one part can have several station operations. A pilot specimen links to exactly one `part` and the loader checks that every pilot part has a specimen. A prototype specimen has no `part_id`.
+
+Each reading links to a specimen through `specimen_id` and `revision_id`. The pair `revision_id` and `test_code` links it to the limits for that test on the correct revision. For example, the `fit` reading for `pilot-0001` belongs to the limits for `housing-A`, and that specimen's `part_id` leads back to the preparation, machining, assembly, and inspection records for part `1`. [Quality SQL](../pilot/quality.sql) · [Production schema](../pilot/schema.sql)
+
+### Where the quality data comes from
+
+The Python generator defines `housing-A` and writes the fictional width and fit limits to `test_spec.csv`. For the three prototypes, the example readings are set in the generator. One prototype has a width reading and is still waiting for a fit reading.
+
+For pilot housings, the generator simulates width and fit using the seed. It stores both readings in `test_measurement.csv` when a part finishes inspection. It writes one row in `specimen.csv` for every released part, including parts that are still waiting in the line at cutoff. In the seed 42 run, 373 pilot housings completed inspection, so the file contains **746 pilot readings plus 5 prototype readings**. [Generator](../pilot/pilot.py) · [Seed 42 measurement CSV](../evidence/part-1/pilot-data/test_measurement.csv)
 
 ## Slide 4 — Prototype and Pilot Testing
 
-Use the **prototype** examples to show that the design has two independent checks. Use the **pilot** examples to show which stages a production part reached and whether it was inspected. The numbers are synthetic.
+Use the **prototype** examples to show that the design has two independent checks. Use the **pilot** examples to show which stages a production part reached and whether it was inspected. The `test_outcome` view uses a `LEFT JOIN` to keep tests with missing readings visible. `specimen_outcome` returns **fail** when any test fails, **pending** when a reading is missing and no test has failed, and **pass** when all required tests pass. Production acceptance also requires packing by cutoff.
 
 | Trace | What to point out |
 | --- | --- |
@@ -34,19 +100,57 @@ Use the **prototype** examples to show that the design has two independent check
 
 ## Run the demo
 
-From the team repo root, use Python 3.14. Choose a fresh folder name for a new build, or skip the first two commands if Nassar already built the same pilot and you know the database path. On Windows, if `python` opens the Store, use `py -3.14` if the Python launcher can find your installation.
+### 1. Build the pilot database
+
+Run the commands from the team repo root with Python 3.14. Use a fresh folder name for a new build. If Nassar already built the seed 42 pilot in Module 1, use his database path in the trace and audit commands. On Windows, `py -3.14` also works if your Python launcher has that version installed.
 
 ```text
 python pilot/pilot.py generate my-pilot-module-2 --seed 42
 python pilot/pilot.py load my-pilot-module-2 my-pilot-module-2/pilot.db
-python pilot/pilot.py trace my-pilot-module-2/pilot.db proto-01
+```
+
+### 2. Show the diagram and two quality files
+
+On slide 3, start at `part`, point to `specimen.part_id` to show the link to quality, then follow `specimen_id` into `test_measurement`. Point to `test_spec` to explain where the limits come from. On PowerShell, show the limits and just the two readings for one housing.
+
+```powershell
+Get-Content .\my-pilot-module-2\test_spec.csv
+Import-Csv .\my-pilot-module-2\test_measurement.csv |
+    Where-Object specimen_id -eq 'pilot-0001' |
+    Format-Table specimen_id, test_code, value
+```
+
+Use the `housing-A` fit range of **80 to 160 µm** and compare it with the simulated reading of **183 µm**. The revision and test code tell SQLite which limit to apply. [ER diagram for slide 3](media/module-02-erd.png) · [Test limits CSV](../evidence/part-1/pilot-data/test_spec.csv) · [Test measurements CSV](../evidence/part-1/pilot-data/test_measurement.csv)
+
+### 3. Trace three records
+
+On slide 4, show a prototype that failed fit, a production part that reached inspection and was rejected, and a production part that was still waiting at machining.
+
+```text
 python pilot/pilot.py trace my-pilot-module-2/pilot.db proto-02
 python pilot/pilot.py trace my-pilot-module-2/pilot.db pilot-0001
 python pilot/pilot.py trace my-pilot-module-2/pilot.db pilot-0600
 ```
 
-Python runs the command and formats the output. SQLite reads the saved data, matches the test to its limit, and finds the station history. Pilot timestamps are seconds from shift start. The `trace` command reads the SQLite database without changing records. [Trace implementation](../pilot/pilot.py) · [Saved prototype failure](../evidence/part-1/trace-proto-02.txt) · [Saved pilot failure](../evidence/part-1/trace-pilot-0001.txt)
+Python runs the command and formats the output. SQLite reads the saved data, matches the test to its limit, and finds the station history. Pilot timestamps are seconds from shift start. Run the same command with `proto-01` to show both tests passing at the inclusive limits. [Trace implementation](../pilot/pilot.py) · [Saved prototype failure](../evidence/part-1/trace-proto-02.txt) · [Saved pilot failure](../evidence/part-1/trace-pilot-0001.txt)
 
-For the live presentation, show `proto-02`, `pilot-0001` and `pilot-0600`. Keep `proto-01` ready if asked to demonstrate a pass. Put the schema diagram on slide 3 and show the three trace outputs on slide 4 or in the terminal. Save a transcript or screenshot with your slides as demo evidence.
+### 4. Check the relationships with SQL
+
+Run the audit from the repo root with the SQLite CLI. Point out the two zero counts for broken references and pilot parts without a specimen.
+
+```text
+sqlite3 -bail -readonly -header -column my-pilot-module-2/pilot.db ".read pilot/traceability-audit.sql"
+```
+
+The seed 42 audit found **600 parts linked to 2,240 station operations**, zero pilot parts missing a specimen, and zero foreign-key violations. Its phase breakdown shows how many specimens had complete, failed, or pending tests. [Audit SQL](../pilot/traceability-audit.sql)
+
+| Phase | Specimens | Measurements | Pass | Fail | Pending |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Prototype | 3 | 5 | 1 | 1 | 1 |
+| Pilot | 600 | 746 | 294 | 79 | 227 |
+
+Of the 294 pilot housings that passed both tests, 293 finished packing by cutoff. One was still being packed.
+
+In a disposable copy, SQLite rejected an attempt to attach a machining operation to an unknown part with `FOREIGN KEY constraint failed`. An out-of-tolerance reading such as `183 µm` is valid evidence that a housing failed inspection. An operation with an unknown part ID is a broken reference.
 
 **Handoff to Mohamed:** “This part was rejected after inspection, and this one was still waiting at machining. Now we’ll look at all 600 releases to see where work was held up across the shift.” [Project storyline](STORYLINE.md)
