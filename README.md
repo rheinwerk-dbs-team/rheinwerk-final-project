@@ -53,6 +53,6 @@ The baseline produced 293 accepted parts out of 600 and 226 still waiting at mac
 ## Status
 
 - Part 1: baseline generated, loaded and verified on Python 3.14.6.
-- Part 2: ER diagram, trace commands and SQL audit are available in the [demo guide](docs/MODULE-02-TRACEABILITY.md).
+- Part 2: the [Module 2 files](evidence/part-2) include the complete CSV results and links to the inputs, ER diagram, and [demo guide](docs/MODULE-02-TRACEABILITY.md).
 - Parts 3–7: the [presenter guides](docs/PROJECT-HUB.md#module-3) identify what to show and which evidence to save as the team shares its work.
 - Trials (faster machining, fixture change): not run yet.

@@ -2,6 +2,8 @@
 
 Lyon presents slides 3 and 4. In Module 1, Nassar shows that the pilot delivered 293 accepted housings out of 600. In Module 2, we open individual records to explain why an individual housing might be rejected or still unfinished when the shift ends. The SQLite schema and `trace` command are already in the team repo.
 
+[Open all Module 2 files](../evidence/part-2) · [ER diagram](media/module-02-erd.png) · [Run the demo](#run-the-demo)
+
 ## Slide 3 — Part History and Quality Data
 
 Follow the IDs from the station history on the production side to the inspection readings and limits on the quality side. [Download the diagram for the slide](media/module-02-erd.png).
@@ -152,5 +154,15 @@ The seed 42 audit found **600 parts linked to 2,240 station operations**, zero p
 Of the 294 pilot housings that passed both tests, 293 finished packing by cutoff. One was still being packed.
 
 In a disposable copy, SQLite rejected an attempt to attach a machining operation to an unknown part with `FOREIGN KEY constraint failed`. An out-of-tolerance reading such as `183 µm` is valid evidence that a housing failed inspection. An operation with an unknown part ID is a broken reference.
+
+### Export all specimens
+
+Run the export after building `my-pilot-module-2/pilot.db`. It writes three CSVs next to the database using the same quality views as `trace`.
+
+```text
+sqlite3 -bail -readonly my-pilot-module-2/pilot.db ".read evidence/part-2/export.sql"
+```
+
+[Browse the seed 42 exports and source files](../evidence/part-2).
 
 **Handoff to Mohamed:** “This part was rejected after inspection, and this one was still waiting at machining. Now we’ll look at all 600 releases to see where work was held up across the shift.” [Project storyline](STORYLINE.md)
