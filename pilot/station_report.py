@@ -73,6 +73,12 @@ def run(database, shift, *, measure=False, export=False):
         raise ValueError("Use a separate file for the reporting copy")
     params = {"shift": shift}
     with closing(sqlite3.connect(report, uri=True)) as db:
+        # A neighbouring file with the expected name may belong to another tool.
+        tables = {row[0] for row in db.execute(
+            "SELECT name FROM main.sqlite_schema WHERE type = 'table' AND name NOT GLOB 'sqlite_*'"
+        )}
+        if tables - {"station_report"}:
+            raise ValueError(f"{report.name} contains other tables. Choose a separate folder.")
         db.execute("ATTACH DATABASE ? AS pilot", (source.as_uri() + "?mode=ro",))
         rows = db.execute(LIVE, params).fetchall()
         if not rows:

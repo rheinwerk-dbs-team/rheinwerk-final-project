@@ -56,6 +56,21 @@ class StationReportTest(unittest.TestCase):
         self.assertEqual(rows["machining"]["waiting"], "1")
         self.assertEqual(rows["packing"]["arrivals"], "0")
 
+    def test_arrivals_must_balance(self):
+        self.export()
+        with closing(sqlite3.connect(self.copy)) as db:
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "CHECK constraint failed"):
+                db.execute("""INSERT INTO station_report VALUES
+                              ('test', 'machining', 373, 226, 1, 3045114, 599)""")
+
+    def test_unrelated_database_is_untouched(self):
+        with closing(sqlite3.connect(self.copy)) as db:
+            db.execute("CREATE TABLE other_data(id INTEGER PRIMARY KEY)")
+        before = self.copy.read_bytes()
+        with self.assertRaisesRegex(ValueError, "contains other tables"):
+            self.export()
+        self.assertEqual(before, self.copy.read_bytes())
+
     def test_failed_refresh_leaves_previous_rows_intact(self):
         self.export()
         with closing(sqlite3.connect(self.copy)) as db:
