@@ -4,14 +4,14 @@
 
 Adam Salman · [Rebuild and decisions](../evidence/part-5/README.md) · [SQL](../pilot/station_report.sql) · [Benchmark and plans](../evidence/part-5/benchmark.txt) · [Tests](../pilot/test_station_report.py)
 
-For shift `pilot-01`, all five station rows matched after each of seven timed refreshes. The live read took 1.524 ms, the copy read 0.025 ms and the refresh including commit 4.608 ms (medians). The comparison measures the cost of precomputing the report. It uses different queries for the two reads.
+For shift `pilot-01`, all five station rows matched after each of seven timed refreshes. The live read took 1.412 ms, the copy read 0.022 ms and the refresh including commit 5.252 ms (medians). The comparison measures the cost of precomputing the report. It uses different queries for the two reads.
 
 ## Integrity
 
 The copy requires `arrivals = finished + waiting + active`. On a disposable copy, the following row claimed 599 arrivals for 600 accounted-for parts.
 
 ```sql
-INSERT INTO station_report VALUES ('test', 'machining', 373, 226, 1, 3045114, 599);
+INSERT INTO station_report VALUES ('test', 'machining', 373, 226, 1, 3045114, 599, 840);
 ```
 
 SQLite returned `CHECK constraint failed: arrivals = finished + waiting + active`. All five original rows remained. A second test interrupts the insert after the refresh deletes the old rows and checks that the transaction restores them. Run `python pilot/test_station_report.py -v` from the repository root.

@@ -3,16 +3,16 @@
   <h2>Live Query and Reporting Copy</h2>
   <p class="lede">The copy stores one row per shift and station. All five rows matched the live query.</p>
   <table>
-    <thead><tr><th>Machining at cutoff</th><th>Finished</th><th>Waiting</th><th>In process</th><th>Average wait</th></tr></thead>
+    <thead><tr><th>Machining at cutoff</th><th>Finished</th><th>Waiting</th><th>In process</th><th>Average wait</th><th>Downtime</th></tr></thead>
     <tbody>
-      <tr><th>Live query</th><td>373</td><td>226</td><td>1</td><td>84.59 min</td></tr>
-      <tr><th>Reporting copy</th><td>373</td><td>226</td><td>1</td><td>84.59 min</td></tr>
+      <tr><th>Live query</th><td>373</td><td>226</td><td>1</td><td>84.59 min</td><td>14 min</td></tr>
+      <tr><th>Reporting copy</th><td>373</td><td>226</td><td>1</td><td>84.59 min</td><td>14 min</td></tr>
     </tbody>
   </table>
   <div class="results">
-    <div class="stat"><div class="num">1.524 <span>ms</span></div><div class="label">Live query</div></div>
-    <div class="stat"><div class="num">0.025 <span>ms</span></div><div class="label">Read from the copy</div></div>
-    <div class="stat warn"><div class="num">4.608 <span>ms</span></div><div class="label">Refresh including commit</div></div>
+    <div class="stat"><div class="num">1.412 <span>ms</span></div><div class="label">Live query</div></div>
+    <div class="stat"><div class="num">0.022 <span>ms</span></div><div class="label">Read from the copy</div></div>
+    <div class="stat warn"><div class="num">5.252 <span>ms</span></div><div class="label">Refresh including commit</div></div>
   </div>
   <p class="decision">On this pilot, query live for one check. Four reads cover the cost of a refresh.</p>
   <p class="footer">Adam Salman · Slide 10 · Synthetic shift pilot-01 · Seed 42 · Medians of seven warm runs in SQLite · evidence/part-5/benchmark.txt</p>

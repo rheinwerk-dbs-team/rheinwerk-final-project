@@ -11,7 +11,7 @@ from statistics import median
 from time import perf_counter
 
 LIVE = Path(__file__).with_suffix(".sql").read_text(encoding="utf-8")
-COLUMNS = "shift_id, station, finished, waiting, active, wait_s, arrivals"
+COLUMNS = "shift_id, station, finished, waiting, active, wait_s, arrivals, downtime_s"
 COPY = f"SELECT {COLUMNS} FROM station_report WHERE shift_id = :shift ORDER BY station"
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS station_report (
@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS station_report (
     active INTEGER NOT NULL CHECK (active >= 0),
     wait_s INTEGER NOT NULL CHECK (wait_s >= 0),
     arrivals INTEGER NOT NULL CHECK (arrivals = finished + waiting + active),
+    downtime_s INTEGER NOT NULL CHECK (downtime_s >= 0),
     PRIMARY KEY (shift_id, station)
 ) STRICT, WITHOUT ROWID
 """
@@ -94,10 +95,10 @@ def run(database, shift, *, measure=False, export=False):
         print(f"{platform.system()} | Python {platform.python_version()} | SQLite {sqlite3.sqlite_version}")
         print(f"Shift: {shift} | Source: {source.name} ({source.stat().st_size:,} bytes) "
               f"| Copy: {report.name} ({report.stat().st_size:,} bytes)")
-        print("Station       Finished  Waiting  Active  Arrivals  Avg wait (min)")
-        for _, name, done, waiting, active, seconds, arrivals in rows:
+        print("Station       Finished  Waiting  Active  Arrivals  Avg wait (min)  Downtime (min)")
+        for _, name, done, waiting, active, seconds, arrivals, downtime in rows:
             avg = f"{seconds / arrivals / 60:.2f}" if arrivals else "n/a"
-            print(f"{name:12} {done:9} {waiting:8} {active:7} {arrivals:9} {avg:>15}")
+            print(f"{name:12} {done:9} {waiting:8} {active:7} {arrivals:9} {avg:>15} {downtime / 60:15.1f}")
         print("PASS: live and stored rows match, including total wait in seconds.")
         if measure:
             benchmark(db, params, rows)

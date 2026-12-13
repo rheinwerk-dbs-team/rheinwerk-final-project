@@ -1,16 +1,16 @@
 Linux | Python 3.14.10 | SQLite 3.54.1
 Shift: pilot-01 | Source: pilot.db (327,680 bytes) | Copy: pilot.stations.db (8,192 bytes)
-Station       Finished  Waiting  Active  Arrivals  Avg wait (min)
-assembly           373        0       0       373            0.00
-inspection         373        0       0       373            0.00
-machining          373      226       1       600           84.59
-packing            293        0       1       294            0.00
-preparation        600        0       0       600            0.00
+Station       Finished  Waiting  Active  Arrivals  Avg wait (min)  Downtime (min)
+assembly           373        0       0       373            0.00             0.0
+inspection         373        0       0       373            0.00             0.0
+machining          373      226       1       600           84.59            14.0
+packing            293        0       1       294            0.00             0.0
+preparation        600        0       0       600            0.00             0.0
 PASS: live and stored rows match, including total wait in seconds.
 PASS: all five rows matched after each of seven timed refreshes.
-Live read: 1.524 ms median (min 1.265, max 1.755)
-Copy read: 0.025 ms median (min 0.016, max 0.048)
-Refresh including commit: 4.608 ms median (min 4.059, max 6.518)
+Live read: 1.412 ms median (min 1.300, max 1.890)
+Copy read: 0.022 ms median (min 0.018, max 0.097)
+Refresh including commit: 5.252 ms median (min 4.512, max 8.227)
 Copy read plan
   SEARCH station_report USING PRIMARY KEY (shift_id=?)
 Live read plan
@@ -21,8 +21,13 @@ Live read plan
   SCAN p
   SEARCH o USING INDEX sqlite_autoindex_operation_1 (part_id=?)
   USE TEMP B-TREE FOR GROUP BY
+  MATERIALIZE stops
+  SCAN pilot.downtime
+  USE TEMP B-TREE FOR GROUP BY
   SEARCH s USING COVERING INDEX sqlite_autoindex_shift_1 (shift_id=?)
   SCAN st
   BLOOM FILTER ON v (shift_id=? AND station=?)
   SEARCH v USING AUTOMATIC COVERING INDEX (shift_id=? AND station=?) LEFT-JOIN
+  BLOOM FILTER ON d (shift_id=? AND station=?)
+  SEARCH d USING AUTOMATIC COVERING INDEX (shift_id=? AND station=?) LEFT-JOIN
   USE TEMP B-TREE FOR ORDER BY

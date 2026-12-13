@@ -1,6 +1,6 @@
-shift_id,station,finished,waiting,active,wait_s,arrivals
-pilot-01,assembly,373,0,0,0,373
-pilot-01,inspection,373,0,0,0,373
-pilot-01,machining,373,226,1,3045114,600
-pilot-01,packing,293,0,1,0,294
-pilot-01,preparation,600,0,0,0,600
+shift_id,station,finished,waiting,active,wait_s,arrivals,downtime_s
+pilot-01,assembly,373,0,0,0,373,0
+pilot-01,inspection,373,0,0,0,373,0
+pilot-01,machining,373,226,1,3045114,600,840
+pilot-01,packing,293,0,1,0,294,0
+pilot-01,preparation,600,0,0,0,600,0

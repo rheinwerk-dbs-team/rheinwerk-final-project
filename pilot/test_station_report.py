@@ -37,6 +37,8 @@ class StationReportTest(unittest.TestCase):
         self.assertEqual(before, self.source.read_bytes())
         by_station = {row["station"]: row for row in rows}
         self.assertEqual(int(by_station["machining"]["wait_s"]), 3_045_114)
+        self.assertEqual(int(by_station["machining"]["downtime_s"]), 14 * 60)
+        self.assertEqual(sum(int(row["downtime_s"]) for row in rows), 14 * 60)
         reference = Path(__file__).resolve().parents[1] / "docs" / "expected-report-pilot-01.txt"
         for line in reference.read_text(encoding="utf-8").splitlines()[-5:]:
             name, finished, waiting, active, avg = line.split()
@@ -61,7 +63,23 @@ class StationReportTest(unittest.TestCase):
         with closing(sqlite3.connect(self.copy)) as db:
             with self.assertRaisesRegex(sqlite3.IntegrityError, "CHECK constraint failed"):
                 db.execute("""INSERT INTO station_report VALUES
-                              ('test', 'machining', 373, 226, 1, 3045114, 599)""")
+                              ('test', 'machining', 373, 226, 1, 3045114, 599, 840)""")
+
+    def test_refresh_is_scoped_to_one_shift(self):
+        baseline = self.export()
+        with closing(sqlite3.connect(self.source)) as db, db:
+            db.execute("INSERT INTO shift VALUES ('second', 1800, 1, 1, 'synthetic')")
+            db.execute("INSERT INTO part VALUES (601, 'second', 0)")
+            db.execute("INSERT INTO operation VALUES (601, 'machining', 10, 40, 100)")
+            db.execute("INSERT INTO downtime VALUES (3, 'second', 'machining', 10, 40, 'test')")
+        rows = self.export("second")
+        self.assertEqual(len(rows), 5)
+        machining = next(row for row in rows if row["station"] == "machining")
+        self.assertEqual((machining["wait_s"], machining["downtime_s"]), ("30", "30"))
+        with closing(sqlite3.connect(self.copy)) as db:
+            db.row_factory = sqlite3.Row
+            previous = db.execute(station_report.COPY, {"shift": "pilot-01"})
+            self.assertEqual([{k: str(r[k]) for k in r.keys()} for r in previous], baseline)
 
     def test_unrelated_database_is_untouched(self):
         with closing(sqlite3.connect(self.copy)) as db:
