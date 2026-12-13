@@ -72,6 +72,8 @@ Check: 293 + 79 + 228 = 600.
 
 **Adam · Slides 9–10.** Use the [ER diagram](media/module-02-erd.png) to show how the operating data separates parts, station visits, specifications, and readings. Build a reporting copy with one row per shift and station. Compare its results with the live query, then measure query and refresh time. [Production schema](../pilot/schema.sql) · [Quality schema](../pilot/quality.sql)
 
+[Slides 9–10](../presentation/part-5/Part5-deck.pdf) · [Rebuild and timings](../evidence/part-5/README.md) · [Five verified station rows for Part 6](../evidence/part-5/station-report.csv)
+
 ## Module 6a
 
 **Mahmoud · Slides 11–12.** Export the same history used in Module 5 to Parquet. Check that the SQLite and DuckDB versions of the historical query return the same results. Record file sizes and query timings, with export time measured separately. [Module 5 reporting rows](#module-5)

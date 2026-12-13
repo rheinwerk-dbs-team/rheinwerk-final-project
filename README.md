@@ -14,7 +14,7 @@ HSBI Databases final project. The factory, specifications, and records are ficti
 | Lyon | [Part 2 · Module 2](docs/MODULE-02-TRACEABILITY.md) | 3–4 | Trace a prototype test, a rejected pilot part, and a part still in the queue |
 | Mohamed | [Part 3 · Module 3](docs/PROJECT-HUB.md#module-3) | 5–6 | Bottleneck (226 waiting), benchmark and index |
 | Gaber | [Part 4 · Module 4](docs/PROJECT-HUB.md#module-4) | 7–8 | Integrity demo, replay, action audit |
-| Adam | [Part 5 · Module 5](docs/PROJECT-HUB.md#module-5) | 9–10 | Normalised records, reporting copy |
+| Adam Salman | [Part 5 · Module 5](evidence/part-5/README.md) | [9–10](presentation/part-5/Part5-deck.pdf) | Database engineer. Built and tested the live station query and reporting copy. |
 | Mahmoud | [Part 6 · Module 6a](docs/PROJECT-HUB.md#module-6a)<br>[Part 7 · Module 6b](docs/PROJECT-HUB.md#module-6b) | 11–14 | Parquet and DuckDB, storage choice, trial comparison and decision |
 
 ## Run the baseline (Python 3.14, standard library only)
@@ -54,5 +54,6 @@ The baseline produced 293 accepted parts out of 600 and 226 still waiting at mac
 
 - Part 1: baseline generated, loaded and verified on Python 3.14.6.
 - Part 2: the [Module 2 files](evidence/part-2) include the complete CSV results and links to the inputs, ER diagram, and [demo guide](docs/MODULE-02-TRACEABILITY.md).
-- Parts 3–7: the [presenter guides](docs/PROJECT-HUB.md#module-3) identify what to show and which evidence to save as the team shares its work.
+- Part 5: [reporting evidence](docs/evidence.md) compares the live query with a local, reusable five-row summary in `my-pilot/pilot.stations.db`. [Run the comparison](evidence/part-5/README.md#run-the-comparison).
+- Parts 3, 4, 6 and 7: the [presenter guides](docs/PROJECT-HUB.md#module-3) identify what to show and which evidence to save as the team shares its work.
 - Trials (faster machining, fixture change): not run yet.

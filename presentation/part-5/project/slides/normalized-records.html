@@ -1,0 +1,17 @@
+<section id="normalized-records" data-transition="fade">
+  <p class="eyebrow">Part 5 · Module 5</p>
+  <h2>Normalized Production Records</h2>
+  <div class="record-layout">
+    <img src="../../../../docs/media/module-02-erd.png" alt="RheinWerk ER diagram. Each part links to station visits and a specimen. Each measurement references its specimen and the test limits for its revision.">
+    <div class="example">
+      <h3>One housing, four visits</h3>
+      <p>Four stations logged a visit under the same part ID before the line rejected the housing.</p>
+      <h3>Two readings</h3>
+      <p>Specimen pilot-0001 passed width. Its fit clearance of 183&nbsp;µm exceeded the 160&nbsp;µm limit for this revision.</p>
+      <h3 class="risk">Four visits can look like eight</h3>
+      <p>Joining visits to both readings doubles the count. We count visits in the operation table.</p>
+    </div>
+  </div>
+  <p class="footer">Adam Salman · Database engineer · Slide 9 · Team ER diagram and pilot-0001 trace, seed 42</p>
+  <aside>Point to the two branches from part. This housing visited four stations and had two readings. The revision holds the limits. Joining both readings to each visit would give eight rows, so I count visits on the blue branch.</aside>
+</section>
