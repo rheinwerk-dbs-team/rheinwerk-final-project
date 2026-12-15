@@ -25,6 +25,6 @@ Every scenario uses seed 42, 600 releases at 45-second intervals, a 450-minute c
 | A · Faster machining | 459 | 116 | 25 | 22 | 116 / 576 | 14 min | 141 |
 | B · Shorter stops | 298 | 80 | 222 | 220 | 80 / 378 | 7 min | 302 |
 
-Validate faster machining first. It adds 166 accepted housings while the queue at machining falls from 226 to 22. No other station has a waiting queue at cutoff in Trial A. The failures per tested part are 20.1% in Trial A and 21.2% in the baseline. The trial changes which parts reach inspection, so the rate is an observed outcome under the same test rules. The 141-part gap warrants repeat pilots and a review of quality and release timing before committing to 600.
+Validate faster machining first. It adds 166 accepted housings while the queue at machining falls from 226 to 22. No other station has a waiting queue at cutoff in Trial A. The failures per tested part are 20.1% in Trial A and 21.2% in the baseline. The trial changes which parts reach inspection, so the rate is an observed outcome under the same test rules. We’re still 141 parts short. I’d run the faster trial again and check whether fit failures or late releases are holding us back.
 
 [Exact settings](settings.json) · [Trial results](trial-results.csv) · [Station breakdown](stations.csv) · [Complete demo run](demo.txt)
