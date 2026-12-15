@@ -1,0 +1,11 @@
+dataset,station,shifts,finished,waiting,active,wait_s,arrivals,downtime_s
+pilot,assembly,1,373,0,0,0,373,0
+pilot,inspection,1,373,0,0,0,373,0
+pilot,machining,1,373,226,1,3045114,600,840
+pilot,packing,1,293,0,1,0,294,0
+pilot,preparation,1,600,0,0,0,600,0
+history,assembly,120,44687,0,57,0,44744,0
+history,inspection,120,44650,0,36,0,44686,0
+history,machining,120,44745,27136,119,368452262,72000,100800
+history,packing,120,36561,0,33,0,36594,0
+history,preparation,120,72000,0,0,0,72000,0
