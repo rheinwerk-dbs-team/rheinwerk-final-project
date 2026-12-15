@@ -10,7 +10,7 @@ HSBI Databases final project. The factory, specifications, and records are ficti
 
 | Presenter | Part and module | Slides | Focus |
 | --- | --- | --- | --- |
-| Nassar | [Part 1 · Module 1](docs/PROJECT-HUB.md#run-the-verified-baseline) | 1–2 (+ backup) | Target, pilot generation, SQLite load, the 293 of 600 result |
+| [Mohamed Nassar](https://github.com/nassarrrrr) | [Part 1 · Module 1](docs/PROJECT-HUB.md#run-the-verified-baseline) | [1–2 and backup](presentation/part-1/Part1-deck.pdf) | Presents the pilot results. Added the Module 1 overview and generator slides and rebuilt the [presentation in PR #1](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/pull/1). |
 | Lyon | [Part 2 · Module 2](docs/MODULE-02-TRACEABILITY.md) | 3–4 | Trace a prototype test, a rejected pilot part, and a part still in the queue |
 | Mohamed | [Part 3 · Module 3](docs/PROJECT-HUB.md#module-3) | 5–6 | Bottleneck (226 waiting), benchmark and index |
 | Gaber | [Part 4 · Module 4](docs/PROJECT-HUB.md#module-4) | 7–8 | Integrity demo, replay, action audit |
