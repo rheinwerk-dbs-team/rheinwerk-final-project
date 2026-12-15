@@ -36,3 +36,13 @@ Seed 42, after loading the [eight input CSVs](../evidence/part-1/pilot-data). Th
 | `pilot.stations.db` | 5 | 8,192 |
 
 The source contains 1 shift, 600 parts, 2,240 visits, 2 stops, 1 revision, 2 specifications, 603 specimens and 751 readings. The legacy inspection table is empty. The reporting copy adds storage and contains only the station totals.
+
+## Parts 6 and 7 · Reporting history and controlled trials
+
+Mahmoud Hussein · [Reporting demo](../evidence/part-6/README.md) · [Production demo](../evidence/part-7/README.md) · [Slides 11–14](../presentation/parts-6-7/Parts6-7-deck.pdf)
+
+The seed-42 station report matches the Part 5 handoff. SQLite and Parquet returned the same rows and station groups for the pilot and a 120-shift simulated history. [Benchmark and plans](../evidence/part-6/benchmark.txt)
+
+The baseline report matches Part 1. Faster machining accepted 459 housings and left a gap of 141. Shorter stops accepted 298. [Trial settings, outputs and SQLite lookup](../evidence/part-7/README.md)
+
+ChatGPT assisted with the scripts, comparisons and slides. Verification included replaying the baseline, checking matching input records and shared quality readings across trials, comparing both reporting engines on every timed round and rendering the four-slide PDF.

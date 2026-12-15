@@ -55,5 +55,5 @@ The baseline produced 293 accepted parts out of 600 and 226 still waiting at mac
 - Part 1: baseline generated, loaded and verified on Python 3.14.6.
 - Part 2: the [Module 2 files](evidence/part-2) include the complete CSV results and links to the inputs, ER diagram, and [demo guide](docs/MODULE-02-TRACEABILITY.md).
 - Part 5: [reporting evidence](docs/evidence.md) compares the live query with a local, reusable five-row summary in `my-pilot/pilot.stations.db`. [Run the comparison](evidence/part-5/README.md#run-the-comparison).
-- Parts 3, 4, 6 and 7: the [presenter guides](docs/PROJECT-HUB.md#module-3) identify what to show and which evidence to save as the team shares its work.
-- Trials (faster machining, fixture change): not run yet.
+- Parts 3 and 4: see the [presenter guides](docs/PROJECT-HUB.md#module-3).
+- Parts 6 and 7: [reporting benchmark](evidence/part-6), [trial results and demo](evidence/part-7), and [slides 11–14](presentation/parts-6-7/Parts6-7-deck.pdf). The faster-machining simulation accepted 459 housings, 141 short of the target.

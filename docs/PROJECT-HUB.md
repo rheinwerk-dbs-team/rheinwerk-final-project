@@ -78,11 +78,10 @@ Check: 293 + 79 + 228 = 600.
 
 **Mahmoud · Slides 11–12.** Export the same history used in Module 5 to Parquet. Check that the SQLite and DuckDB versions of the historical query return the same results. Record file sizes and query timings, with export time measured separately. [Module 5 reporting rows](#module-5)
 
+[Run the benchmark](../evidence/part-6/README.md) · [Measured results and plans](../evidence/part-6/benchmark.txt) · [Slides 11–14](../presentation/parts-6-7/Parts6-7-deck.pdf)
+
 ## Module 6b
 
 **Mahmoud · Slides 13–14.** Use a part lookup to explain SQLite's role in the pilot. Use the Module 6a benchmarks to assess whether a Parquet reporting copy is worth keeping. Compare the faster-machining and shorter-stop trials against seed 42, then report the change to test next and any remaining gap to 600. [Trial plan and decision criteria](STORYLINE.md#test-the-changes-and-reach-a-decision)
 
-## Still open
-
-- The two intervention trials (faster machining, and one fixture change). These are not run yet.
-- The final decision, and the gap to 600 under the best trial.
+[Run the lookup and trials](../evidence/part-7/README.md) · [Saved demo output](../evidence/part-7/demo.txt) · [Speaker notes](../presentation/parts-6-7/speaker-notes.md)

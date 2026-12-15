@@ -1,0 +1,4 @@
+scenario,released,accepted,rejected,unfinished,shortfall,tested,inspection_failure_pct,machining_waiting,machining_downtime_s
+baseline,600,293,79,228,307,373,21.18,226,840
+faster-machining,600,459,116,25,141,576,20.139,22,840
+shorter-stops,600,298,80,222,302,378,21.164,220,420
