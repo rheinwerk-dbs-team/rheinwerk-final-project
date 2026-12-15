@@ -41,7 +41,8 @@ The source contains 1 shift, 600 parts, 2,240 visits, 2 stops, 1 revision, 2 spe
 
 Mahmoud Hussein · [Reporting demo](../evidence/part-6/README.md) · [Production demo](../evidence/part-7/README.md) · [Slides 11–14](../presentation/parts-6-7/Parts6-7-deck.pdf)
 
-The seed-42 station report matches the Part 5 handoff. SQLite and Parquet returned the same rows and station groups for the pilot and a 120-shift simulated history. [Benchmark and plans](../evidence/part-6/benchmark.txt)
+The seed-42 station report matches the Part 5 handoff. DuckDB read the Parquet files and returned the same rows and station totals as SQLite for both the pilot and the 120-shift simulated history.
+[Benchmark and plans](../evidence/part-6/benchmark.txt)
 
 The baseline report matches Part 1. Faster machining accepted 459 housings and left a gap of 141. Shorter stops accepted 298. [Trial settings, outputs and SQLite lookup](../evidence/part-7/README.md)
 
