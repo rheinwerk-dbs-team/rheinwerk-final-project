@@ -91,8 +91,8 @@ def draw_export(page, pilot_totals, history):
                "Part 5 station report and Part 6 export checks")
     columns = [
         ("SQLite source", "Rebuild Adam’s five seed-42 station rows from the operating records."),
-        ("Parquet export", f"Repeat the query across {history['shifts']} simulated shifts with unique IDs."),
-        ("DuckDB validation", f"Check all {history['rows']} rows, missing values and the grouped station totals."),
+        ("Parquet export", f"Write {history['rows']} reporting rows from {history['shifts']} simulated shifts to Parquet."),
+        ("DuckDB validation", "Match every row, null count and station total to SQLite."),
     ]
     for index, (heading, description) in enumerate(columns):
         x = LEFT + 423 * index
@@ -121,10 +121,10 @@ def draw_benchmark(page, pilot, history):
     ]
     table(page, columns, records, 338)
     rule(page, LEFT, RIGHT, 522, INK, 2.5)
-    text(page, "Export time per refresh", LEFT, 572, 31, font=BOLD)
-    paragraph(page, f"The pilot export took {float(pilot['export_ms']):.1f} ms. "
-              f"The {history['shifts']}-shift export took {float(history['export_ms']):.1f} ms. "
-              "Both include reading the SQLite rows, transferring them and writing Parquet.",
+    text(page, "Parquet export time", LEFT, 572, 31, font=BOLD)
+    paragraph(page, f"One export from each existing SQLite copy took {float(pilot['export_ms']):.1f} ms "
+              f"for the pilot and {float(history['export_ms']):.1f} ms for {history['shifts']} shifts. "
+              "That includes reading, transferring and writing the rows.",
               LEFT, 593, 1160)
 
 
@@ -137,8 +137,8 @@ def draw_storage(page, history):
     for index, line in enumerate(("SELECT specimen_id, part_id, revision_id", "FROM specimen", "WHERE specimen_id = ?")):
         text(page, line, LEFT + 26, 398 + 35 * index, 22)
     text(page, "pilot-0001", LEFT, 551, 42, font=BOLD, color=ACCENT)
-    paragraph(page, "SQLite used the specimen index and returned part 1, revision housing-A. "
-              "The trace shows a failed fit at 183 µm against a 160 µm upper limit.",
+    paragraph(page, "The index lookup returned part 1, revision housing-A. "
+              "A separate trace showed why it failed fit. The clearance was 183 µm against a 160 µm upper limit.",
               LEFT, 574, 690)
 
     x = 854
@@ -159,11 +159,12 @@ def draw_trials(page, trial_rows):
     page_start(page, 14, "Pilot Comparison and Decision",
                f"Faster machining adds {gain} accepted housings and leaves a gap of {faster['shortfall']}.",
                "Three seed-42 simulations, 450 minutes each, with the same releases and tests")
+    text(page, "Accepted housings pass both tests and finish packing by cutoff.", LEFT, 298, 20, color=MUTED)
     bar_left, bar_width = 375, 390
     target_x = bar_left + bar_width
     text(page, "Accepted housings", bar_left, 334, 21, font=BOLD, color=MUTED)
     text(page, f"{target} target", target_x, 334, 19, font=BOLD, color=MUTED, right=True)
-    for heading, x in (("Machining queue", 986), ("Inspection failed", 1202), ("Downtime", RIGHT)):
+    for heading, x in (("Machining queue", 986), ("Failed / tested", 1202), ("Downtime", RIGHT)):
         text(page, heading, x, 334, 20, font=BOLD, color=MUTED, right=True)
     page.setStrokeColor(MUTED)
     page.setDash(4, 5)

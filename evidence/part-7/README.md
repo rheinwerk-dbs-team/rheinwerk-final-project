@@ -10,7 +10,7 @@ From the repository root with Python 3.14 and a fresh output directory:
 python3.14 pilot/production_trials.py my-pilot-part-7
 ```
 
-The [SQLite lookup](lookup.txt) binds `pilot-0001` as a query parameter and uses the specimen key index. The trace returns revision `housing-A`, part 1 and a failed fit test at 183 µm. Keep SQLite for part lookups, writes and this pilot's reporting workload. Use Parquet for a portable historical export when needed. [Storage measurements](../part-6/benchmark.txt)
+The [SQLite lookup](lookup.txt) binds `pilot-0001` as a query parameter and uses the specimen key index to find part 1 and revision `housing-A`. A separate trace lists its station visits and shows a failed fit test at 183 µm against a 160 µm upper limit. Keep SQLite for part lookups, writes and this pilot's reporting workload. Use Parquet for a portable historical export when needed. [Storage measurements](../part-6/benchmark.txt)
 
 ## Compare the trials
 
