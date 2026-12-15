@@ -1,0 +1,57 @@
+The seed-42 report matches the checked-in Part 1 baseline.
+
+SQLite specimen lookup
+SELECT specimen_id, part_id, revision_id FROM specimen WHERE specimen_id = ?
+Parameter: pilot-0001
+Result: ('pilot-0001', 1, 'housing-A')
+SEARCH specimen USING INDEX sqlite_autoindex_specimen_1 (specimen_id=?)
+pilot-0001 | housing-A | pilot | quality: fail
+  fit: 183 um | limits 80 to 160 um | fail
+  width: 50019 um | limits 49900 to 50100 um | pass
+  preparation: arrived 0s, started 0s, finished 24s
+  machining: arrived 24s, started 24s, finished 86s
+  assembly: arrived 86s, started 86s, finished 120s
+  inspection: arrived 120s, started 120s, finished 143s
+
+baseline: machining 62–78 s, stop windows ((7200, 7560), (14400, 14880))
+Synthetic shift pilot-01 | seed 42 | 450 min
+Released: 600 | Packed: 293 | Rejected: 79 | Unfinished: 228
+Accepted: 293/600 | Target shortfall: 307
+Recorded machining downtime: 14.0 min
+Station         Finished   Waiting   In process  Avg wait (min)
+preparation          600         0            0            0.00
+machining            373       226            1           84.59
+assembly             373         0            0            0.00
+inspection           373         0            0            0.00
+packing              293         0            1            0.00
+Inspection failures: 79/373 (21.2%)
+
+faster-machining: fixed inputs and 751 shared readings matched the baseline.
+
+faster-machining: machining 37–53 s, stop windows ((7200, 7560), (14400, 14880))
+Synthetic shift pilot-01 | seed 42 | 450 min
+Released: 600 | Packed: 459 | Rejected: 116 | Unfinished: 25
+Accepted: 459/600 | Target shortfall: 141
+Recorded machining downtime: 14.0 min
+Station         Finished   Waiting   In process  Avg wait (min)
+preparation          600         0            0            0.00
+machining            577        22            1            9.46
+assembly             576         0            1            0.00
+inspection           576         0            0            0.00
+packing              459         0            0            0.00
+Inspection failures: 116/576 (20.1%)
+
+shorter-stops: fixed inputs and 751 shared readings matched the baseline.
+
+shorter-stops: machining 62–78 s, stop windows ((7200, 7380), (14400, 14640))
+Synthetic shift pilot-01 | seed 42 | 450 min
+Released: 600 | Packed: 298 | Rejected: 80 | Unfinished: 222
+Accepted: 298/600 | Target shortfall: 302
+Recorded machining downtime: 7.0 min
+Station         Finished   Waiting   In process  Avg wait (min)
+preparation          600         0            0            0.00
+machining            379       220            1           82.04
+assembly             379         0            0            0.00
+inspection           378         0            1            0.00
+packing              298         0            0            0.00
+Inspection failures: 80/378 (21.2%)

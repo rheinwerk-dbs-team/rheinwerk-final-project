@@ -1,0 +1,65 @@
+:root {
+  --ink: #14213D;
+  --paper: #FBFBF8;
+  --muted: #4A5568;
+  --accent: #1F6F5C;
+  --rule: #D9DDE3;
+}
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 32px;
+  position: relative;
+}
+h1, h2, h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-weight: 700;
+  margin: 0;
+}
+h2 { font-size: 72px; line-height: 1.1; }
+h3 { font-size: 36px; line-height: 1.2; }
+.eyebrow {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 32px;
+}
+.lede { font-size: 34px; color: var(--muted); margin: 30px 0 0; }
+.stat { flex: 1; border-top: 4px solid var(--ink); padding-top: 24px; }
+.stat.warn { border-top-color: #B5472E; }
+.num {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+}
+.label { font-size: 28px; color: var(--muted); margin-top: 16px; }
+.results { display: flex; gap: 48px; margin-top: 48px; }
+.results .stat .num { font-size: 88px; }
+.footer {
+  position: absolute;
+  left: 128px;
+  right: 128px;
+  bottom: 64px;
+  font-size: 24px;
+  color: var(--muted);
+}
+.record-layout { display: flex; gap: 64px; align-items: center; margin-top: 36px; }
+.record-layout img { width: 1020px; height: auto; flex: none; }
+.example { flex: 1; }
+.example p { font-size: 30px; line-height: 1.30; color: var(--muted); margin: 14px 0 34px; }
+.example p:last-child { margin-bottom: 0; }
+.example .risk { border-top: 4px solid #B5472E; padding-top: 26px; }
+.results .num span { font-size: 48px; }
+.results .stat { min-width: 0; }
+table { width: 100%; margin-top: 30px; border-collapse: collapse; font-size: 32px; }
+th, td { padding: 14px 0; border-bottom: 2px solid var(--rule); text-align: right; }
+th { font-weight: 600; }
+thead th { font-size: 26px; color: var(--muted); }
+th:first-child { text-align: left; }
+td { font-variant-numeric: tabular-nums; }
+.decision { font-size: 34px; line-height: 1.35; margin: 38px 0 0; }

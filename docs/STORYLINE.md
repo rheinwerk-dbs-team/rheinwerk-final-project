@@ -75,12 +75,12 @@ Start with the saved seed 42 baseline and log two proposed actions. Each trial c
 | Comparison | Change to test | Question it answers |
 | --- | --- | --- |
 | Baseline | Keep machining at 62–78 seconds with both original stops. | What did the current setup deliver under the pilot assumptions? |
-| Trial A | Shorten the machining cycle and retain the original stops. | How much does cycle time contribute to the queue and the shortfall? |
-| Trial B | Shorten the fixture-adjustment stops and retain the original machining cycle. | How much output can the line recover by reducing interruptions? |
+| Trial A | Shorten the machining cycle to 37–53 seconds and retain the original stops. | How much does cycle time contribute to the queue and the shortfall? |
+| Trial B | Halve the fixture-adjustment stops to three and four minutes and retain the original machining cycle. | How much output can the line recover by reducing interruptions? |
 
 Record the exact settings before running either trial. Hold the shift window, release schedule, starting conditions, product revision, acceptance limits, and random inputs for unchanged factors fixed. Save the same output for each run, including accepted parts, the gap to 600, the inspection failure rate among tested parts, waiting by station, and downtime.
 
-Maya can then choose which improvement to validate first. Prefer the change that increases accepted output while keeping quality under control. Check where the queue ends up after machining improves. If both trials fall short, report the remaining gap and use the new evidence to decide what to test next. That could include a combined change, more machining capacity, a separate quality investigation, or changing the release plan so the final units have enough time to finish. Evaluate those changes with their own recorded assumptions. The two trial results and the final recommendation are still pending.
+Trial A accepted 459 housings with 22 waiting at machining. Trial B accepted 298 with 220 waiting at machining. Validate the faster machining cycle first. It adds 166 accepted housings over the baseline and leaves a gap of 141. The queue stays at machining. Use the next pilots to investigate fit failures and whether the release plan gives the final units enough time to finish. [Controlled trial evidence](../evidence/part-7/README.md)
 
 Before committing to the customer's target, Maya would verify the selected setup over repeated pilots and check that housings still meet the same width and fit limits. The simulated results guide the next trial. Repeated pilot evidence is needed to decide whether the line is ready for production.
 
