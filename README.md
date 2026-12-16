@@ -4,7 +4,11 @@ HSBI Databases final project. The factory, specifications, and records are ficti
 
 **The question:** can the existing line deliver 600 accepted aluminium housings per 450-minute shift? If not, which change should the team test first?
 
-[Read the full project storyline and the 14 slide titles](docs/STORYLINE.md).
+## The 250th Housing
+
+**[Download the offline pitch](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/raw/refs/heads/main/presentation/fair/RheinWerk-Pitch.zip)** · [Preview the PDF](presentation/fair/The%20250th%20Housing.pdf) · [Read the story](docs/STORYLINE.md) · [Presenter playbook](docs/PRESENTATION-PLAYBOOK.md) · [Code and evidence](presentation/fair/README.md)
+
+Extract the ZIP and open the HTML file in a browser. Use the arrow keys to advance and F for full screen. The ten-screen pitch follows the first pickup of 250 housings and a proposed second pickup of 350. The table below refers to the [original 14-slide module outline](docs/MODULE-OUTLINE.md).
 
 ## Team
 

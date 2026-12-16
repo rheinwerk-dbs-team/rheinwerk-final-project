@@ -1,5 +1,9 @@
 # RheinWerk Components — Project Storyline
 
+**The 250th Housing** · [Presentation](../presentation/fair/README.md) · [Speaking script](PRESENTATION-PLAYBOOK.md) · [Original module outline](MODULE-OUTLINE.md)
+
+The customer’s truck needs 250 housings today. We have packed 293. Just before dispatch, the quality team calls. Would you still sign the release?
+
 ## The new contract
 
 RheinWerk Components wins a contract to produce a new aluminium housing for an industrial equipment customer. The company wants to use a line that already makes a similar part. The new housing has a different drilling pattern, needs more precise positioning in the fixture, and must fit another component. Maya, the production supervisor, must find out whether the existing setup can deliver **600 accepted housings in a 450-minute shift**. That is one accepted housing every 45 seconds on average.
@@ -44,44 +48,36 @@ IDs connect the records. `pilot-0001` passed the width test and failed fit at in
 
 Of the 373 that completed inspection, 294 passed. One of those was still being packed, leaving 293 accepted. The 228 unfinished housings comprise 226 waiting at machining, one running there, and one still being packed. Accepted, rejected and unfinished therefore account for all 600 releases. [Saved baseline report](../evidence/part-1/report-pilot-01.txt)
 
-## How we locate the bottleneck and decide what to test
+## The last hour changes the first pickup
 
-Machining had the largest queue and an average wait of 84.59 minutes. The average includes the time already spent waiting by parts still queued at cutoff. Preparation finished all 600, and assembly and inspection each completed 373 with no queue at cutoff. Within this simulation, that makes machining the first station to investigate. The 14 minutes of stops and the slower cycle range are separate candidates for improvement. The inspection failures are a separate loss to track on both trials.
+In the simulated incident, the fit gauge passes its reference check at minute 390 and fails at minute 450. Lyon stops loading. We join inspection times to packing records by ID. Of [52 inspections in that hour](../presentation/fair/evidence/quality-window.csv), seven already failed and one housing was still being packed. We hold the 44 packed housings until quality can recheck them. That leaves **249 cleared**, one short of the first pickup.
 
-Even at 62 seconds for every housing and without any stops, a single machining station could complete at most **435 housings** in 27,000 seconds. A fixture trial can quantify the benefit of reducing stops within that capacity limit. The release schedule sets another limit. The final housing enters with 45 seconds left. The four other stages take at least **89 seconds** in total, so a change to machining alone cannot get all 600 packed on time under this exact release schedule. These bounds come from the simulated inputs. [Station durations and release schedule in the generator](../pilot/pilot.py)
+## Which housings go first?
 
-## How the seven parts tell one story
+We [rank all 44](../presentation/fair/evidence/recheck-priority.csv) by the distance to the closer fit limit. A small change in measurement could change a verdict near either edge. The earlier inspection breaks a tie, then the ID. We use a two-piece demonstration to show both possible outcomes. The other 42 remain on hold.
 
-Six presenters cover 14 slides. Mahmoud covers Parts 6 and 7 so the reporting experiment leads into the storage and production decisions.
-
-| Part | Presenter | Slide titles | What we show |
+| Priority | Original fit | Reason | Independent measurement |
 | --- | --- | --- | --- |
-| [1 · Module 1](PROJECT-HUB.md#run-the-verified-baseline) | Nassar | 1. New Part, Existing Production Line<br>2. One Pilot Shift in SQLite | Introduce the contract and rebuild the simulated baseline. |
-| [2 · Module 2](MODULE-02-TRACEABILITY.md) | Lyon | 3. Part History and Quality Data<br>4. Prototype and Pilot Testing | Follow individual specimens using IDs and show pass, fail, and pending results. |
-| [3 · Module 3](PROJECT-HUB.md#module-3) | Mohamed | 5. The Bottleneck Query<br>6. Index and Input Checks | Use a parameterised SQL query to locate the queue. Compare SQLite query plans, timings, and results with and without the index. |
-| [4 · Module 4](PROJECT-HUB.md#module-4) | Gaber | 7. Rules Enforced by SQLite<br>8. Import Replay and Recovery | Replay an import, show how SQLite rejects an invalid batch, and trace the status of an improvement action. |
-| [5 · Module 5](PROJECT-HUB.md#module-5) | Adam | 9. Normalized Production Records<br>10. Live Query and Reporting Copy | Keep source records in related tables. Build a reporting copy with one row per shift and station, and check its results and refresh cost. |
-| [6 · Module 6a](PROJECT-HUB.md#module-6a) | Mahmoud | 11. Parquet Export for Production History<br>12. Historical Reporting in DuckDB | Compare the same historical results in SQLite and DuckDB. Record read times, export time, and file sizes. |
-| [7 · Module 6b](PROJECT-HUB.md#module-6b) | Mahmoud | 13. Storage Choices for the Pilot<br>14. Pilot Comparison and Decision | Explain the role of SQLite for lookups and updates. Use the reporting measurements to decide whether to keep Parquet, then compare the production trials. |
+| 1 · 0329 | 81 µm | 1 above 80 | 84 µm, approved as the 250th housing |
+| 2 · 0326 | 155 µm | 5 below 160, inspected before 0365 | 165 µm, blocked |
 
-The database work supports the production decision at each step. The station query turns part-level events into one shift summary. The index experiment checks how quickly SQLite can return that summary. Import checks keep the comparison consistent when files are replayed or rejected. The action history is where Maya can record who is responsible for a proposed change and follow its status.
+## What if a warehouse worker trusts the old label?
 
-The team keeps the operating records in SQLite so it can look up a part and record or update inspections and actions. For historical questions across many shifts, the team will check whether a flat reporting copy and a Parquet export queried by DuckDB are worth maintaining. Compare the same counts and grouped results first, then compare reading time separately from building or exporting the copy. A faster database query helps the team make decisions sooner. A faster machining trial changes the simulated number of housings the line can produce. [Part 1 slides and demo evidence](../presentation/part-1)
+We deliberately try to replace approved 0329 with 0326 in the electronic pickup list. Deleting 0329 temporarily leaves 249 rows. Before accepting 0326, the [SQLite trigger](../presentation/fair/source/dispatch.sql) looks up its current status. The failed recheck makes it ineligible. SQLite rejects the insert. The application rolls back the transaction and verifies that the same [250 approved IDs](../presentation/fair/evidence/first-250.csv) remain. A physical dispatch process would also have to enforce scanning and reconcile the boxes with this list.
 
-## Test the changes and reach a decision
+## How could we deliver the other 350?
 
-Start with the saved seed 42 baseline and log two proposed actions. Each trial changes one production setting so the team can tell what caused any improvement.
+We group all visits by station and count arrivals with no start time. Machining has 226 waiting, while the other four stations have none. A new blank arrives every 45 seconds. Machining needs 62–78 seconds before stops. In 120 simulated baseline shifts, the queue ends between 222 and 231. SQLite and the saved DuckDB results agree on the five station totals.
 
-| Comparison | Change to test | Question it answers |
-| --- | --- | --- |
-| Baseline | Keep machining at 62–78 seconds with both original stops. | What did the current setup deliver under the pilot assumptions? |
-| Trial A | Shorten the machining cycle and retain the original stops. | How much does cycle time contribute to the queue and the shortfall? |
-| Trial B | Shorten the fixture-adjustment stops and retain the original machining cycle. | How much output can the line recover by reducing interruptions? |
+Mohamed proposes checking the job ticket and staging the next blank while the machine works on the current housing. Preparation averages 27.05 seconds per new blank, leaving 17.95 seconds on average. We test five-second increments within that gap. The Python model charges every transferred second to preparation. We have no measured time for the individual setup tasks.
 
-Record the exact settings before running either trial. Hold the shift window, release schedule, starting conditions, product revision, acceptance limits, and random inputs for unchanged factors fixed. Save the same output for each run, including accepted parts, the gap to 600, the inspection failure rate among tested parts, waiting by station, and downtime.
+| Setup moved | Accepted and packed in the example second shift | Simulated shifts reaching 350 |
+| --- | ---: | ---: |
+| 0 s | 314 | 0 / 500 |
+| 5 s | 337 | 2 / 500 |
+| 10 s | 364 | 420 / 500 |
+| 15 s | 396 | 500 / 500 |
 
-Maya can then choose which improvement to validate first. Prefer the change that increases accepted output while keeping quality under control. Check where the queue ends up after machining improves. If both trials fall short, report the remaining gap and use the new evidence to decide what to test next. That could include a combined change, more machining capacity, a separate quality investigation, or changing the release plan so the final units have enough time to finish. Evaluate those changes with their own recorded assumptions. The two trial results and the final recommendation are still pending.
+## The customer decision
 
-Before committing to the customer's target, Maya would verify the selected setup over repeated pilots and check that housings still meet the same width and fit limits. The simulated results guide the next trial. Repeated pilot evidence is needed to decide whether the line is ready for production.
-
-After launch, the same traceability could help customer service link a complaint to a part or batch and check its production and inspection history. This is a possible extension within the Part 7 discussion.
+We missed 600 in one shift. Ask the customer to take 250 now and provisionally plan [350 more](../presentation/fair/evidence/proposed-next-350.csv) for another staffed shift. We recommend timing a 15-second transfer on the line because 10 seconds missed 80 of the 500 matched trials. The [simulation](../presentation/fair/evidence/capacity.csv) assumes a verified gauge, 50 minutes reserved for reviews, two stops totalling 14 minutes and up to 250 new blanks. None of the suspect stock counts toward the 350. Confirm the new preparation load, quality and pickup time before promising delivery. The model cannot guarantee a real shipment.

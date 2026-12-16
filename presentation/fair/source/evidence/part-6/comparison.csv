@@ -1,0 +1,3 @@
+dataset,shifts,rows,sqlite_bytes,parquet_bytes,export_ms,sqlite_median_ms,duckdb_median_ms
+pilot,1,5,8192,1397,14.324625,0.018416,0.672667
+history,120,600,32768,4777,379.359709,0.197125,0.906167

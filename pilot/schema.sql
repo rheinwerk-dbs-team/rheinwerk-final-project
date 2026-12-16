@@ -1,3 +1,4 @@
+-- Store each shift's time limit and production target once.
 CREATE TABLE IF NOT EXISTS shift (
     shift_id TEXT PRIMARY KEY NOT NULL,
     duration_s INTEGER NOT NULL CHECK (duration_s > 0),
@@ -6,12 +7,15 @@ CREATE TABLE IF NOT EXISTS shift (
     source TEXT NOT NULL CHECK (source = 'synthetic')
 ) STRICT;
 
+-- One row per released housing. The foreign key links it to its shift.
 CREATE TABLE IF NOT EXISTS part (
     part_id INTEGER PRIMARY KEY,
     shift_id TEXT NOT NULL REFERENCES shift(shift_id),
     released_s INTEGER NOT NULL CHECK (released_s >= 0)
 ) STRICT;
 
+-- One row per housing and station. NULL start and finish times preserve the
+-- difference between waiting, in progress, and completed work.
 CREATE TABLE IF NOT EXISTS operation (
     part_id INTEGER NOT NULL REFERENCES part(part_id),
     station TEXT NOT NULL CHECK (station IN
@@ -22,6 +26,7 @@ CREATE TABLE IF NOT EXISTS operation (
     PRIMARY KEY (part_id, station)
 ) STRICT;
 
+-- Record each machining stop once, even when it delays several parts.
 CREATE TABLE IF NOT EXISTS downtime (
     stop_id INTEGER PRIMARY KEY,
     shift_id TEXT NOT NULL REFERENCES shift(shift_id),
@@ -31,6 +36,8 @@ CREATE TABLE IF NOT EXISTS downtime (
     reason TEXT NOT NULL
 ) STRICT;
 
+-- The original width-only pilot used this table. New pilots use the revision
+-- and measurement tables in quality.sql.
 CREATE TABLE IF NOT EXISTS inspection (
     part_id INTEGER PRIMARY KEY REFERENCES part(part_id),
     measured_s INTEGER NOT NULL CHECK (measured_s >= 0),

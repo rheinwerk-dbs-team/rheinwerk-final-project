@@ -1,0 +1,53 @@
+specimen_id,measured_s,packed,original_quality,original_fit,new_fit,status
+pilot-0322,23463,1,pass,123,,hold
+pilot-0323,23525,1,pass,133,,hold
+pilot-0324,23599,1,pass,139,,hold
+pilot-0325,23665,0,fail,131,,original reject
+pilot-0326,23737,1,pass,155,165,failed recheck
+pilot-0327,23799,1,pass,122,,hold
+pilot-0328,23882,1,pass,113,,hold
+pilot-0329,23956,1,pass,81,84,eligible
+pilot-0330,24026,1,pass,114,,hold
+pilot-0331,24104,1,pass,142,,hold
+pilot-0332,24168,1,pass,116,,hold
+pilot-0333,24250,0,fail,111,,original reject
+pilot-0334,24318,1,pass,124,,hold
+pilot-0335,24388,1,pass,127,,hold
+pilot-0336,24472,1,pass,90,,hold
+pilot-0337,24538,1,pass,107,,hold
+pilot-0338,24603,1,pass,151,,hold
+pilot-0339,24665,1,pass,125,,hold
+pilot-0340,24730,1,pass,143,,hold
+pilot-0341,24810,1,pass,90,,hold
+pilot-0342,24874,1,pass,114,,hold
+pilot-0343,24939,1,pass,100,,hold
+pilot-0344,25000,1,pass,125,,hold
+pilot-0345,25082,0,fail,90,,original reject
+pilot-0346,25150,1,pass,132,,hold
+pilot-0347,25221,0,fail,79,,original reject
+pilot-0348,25286,1,pass,125,,hold
+pilot-0349,25357,1,pass,103,,hold
+pilot-0350,25423,1,pass,140,,hold
+pilot-0351,25504,1,pass,100,,hold
+pilot-0352,25571,1,pass,149,,hold
+pilot-0353,25647,0,fail,132,,original reject
+pilot-0354,25718,1,pass,103,,hold
+pilot-0355,25782,0,fail,108,,original reject
+pilot-0356,25863,1,pass,89,,hold
+pilot-0357,25928,1,pass,123,,hold
+pilot-0358,25990,1,pass,152,,hold
+pilot-0359,26055,1,pass,132,,hold
+pilot-0360,26127,1,pass,133,,hold
+pilot-0361,26192,1,pass,123,,hold
+pilot-0362,26250,1,pass,134,,hold
+pilot-0363,26310,1,pass,97,,hold
+pilot-0364,26375,1,pass,121,,hold
+pilot-0365,26443,1,pass,155,,hold
+pilot-0366,26518,1,pass,116,,hold
+pilot-0367,26584,0,fail,160,,original reject
+pilot-0368,26640,1,pass,85,,hold
+pilot-0369,26725,1,pass,105,,hold
+pilot-0370,26780,1,pass,155,,hold
+pilot-0371,26852,1,pass,112,,hold
+pilot-0372,26923,1,pass,92,,hold
+pilot-0373,26987,0,pass,155,,unfinished

@@ -8,6 +8,7 @@ from contextlib import closing
 from pathlib import Path
 
 STATIONS = ("preparation", "machining", "assembly", "inspection", "packing")
+# Keep the original width-only CSV layout readable. New pilots use QUALITY_COLUMNS.
 COLUMNS = {
     "shift": ("shift_id", "duration_s", "target", "seed", "source"),
     "part": ("part_id", "shift_id", "released_s"),
@@ -29,6 +30,8 @@ REQUIREMENTS = {"width": ("um", 49900, 50100), "fit": ("um", 80, 160)}
 
 
 def shift_rows(seed):
+    # A fixed seed makes the pilot repeatable. A separate seed for fit keeps its
+    # measurements independent of the draws used for durations and width.
     rng = random.Random(seed)
     fit_rng = random.Random(f"{seed}:fit")
     cutoff = 450 * 60
@@ -37,7 +40,8 @@ def shift_rows(seed):
     rows = {name: [] for name in QUALITY_COLUMNS}
     rows["product_revision"].append((REVISION, "Aluminium housing"))
     rows["test_spec"] = [(REVISION, code, *limits) for code, limits in REQUIREMENTS.items()]
-    # Prototype measurements use seconds elapsed in their own test run.
+    # These three specimens demonstrate pass, fail, and pending. Prototype
+    # measurement times are relative to each test run and have no pilot part ID.
     for specimen_id, width, fit in (("proto-01", 49900, 160), ("proto-02", 50020, 171),
                                     ("proto-03", 50010, None)):
         rows["specimen"].append((specimen_id, REVISION, "prototype", None))
@@ -47,6 +51,7 @@ def shift_rows(seed):
     rows["shift"].append((shift_id, cutoff, 600, seed, "synthetic"))
     rows["downtime"] = [(i, shift_id, "machining", start, end, "fixture adjustment")
                         for i, (start, end) in enumerate(stops, 1)]
+    # Each station serves one part at a time. Release a new part every 45 seconds.
     free_at = dict.fromkeys(STATIONS, 0)
     for part_id, released in enumerate(range(0, cutoff, 45), 1):
         rows["part"].append((part_id, shift_id, released))
@@ -58,8 +63,10 @@ def shift_rows(seed):
         measurements = {"width": width, "fit": 120 + round(fit_rng.gauss(0, 22))}
         arrived = released
         for station, duration in zip(STATIONS, durations, strict=True):
+            # A part can start once it has arrived and the station is free.
             started = max(arrived, free_at[station])
             finished = started + duration
+            # A stop can delay the start or pause an operation already underway.
             if station == "machining":
                 for stop_start, stop_end in stops:
                     if stop_start <= started < stop_end:
@@ -69,6 +76,8 @@ def shift_rows(seed):
                         finished += stop_end - stop_start
             if arrived >= cutoff:
                 break
+            # Blank times record the state at cutoff. No start means queued.
+            # A start without a finish means the part is still in process.
             started_in_shift = started if started < cutoff else None
             finished_in_shift = finished if finished <= cutoff else None
             rows["operation"].append((part_id, station, arrived, started_in_shift, finished_in_shift))
@@ -76,6 +85,8 @@ def shift_rows(seed):
             if finished_in_shift is None:
                 break
             if station == "inspection":
+                # Save the readings for completed inspections. A failed part
+                # stops here, so no packing operation is recorded for it.
                 for code, value in measurements.items():
                     rows["test_measurement"].append((specimen_id, REVISION, code, finished, value))
                 if any(not low <= measurements[code] <= high
@@ -91,6 +102,7 @@ def generate(directory, seed):
     paths = {name: directory / f"{name}.csv" for name in QUALITY_COLUMNS}
     if any(path.exists() for path in paths.values()) or (directory / "inspection.csv").exists():
         raise ValueError("CSV files already exist. Choose a new data directory.")
+    # Write one UTF-8 CSV per input table, with column names on the first line.
     for name, columns in QUALITY_COLUMNS.items():
         with paths[name].open("x", encoding="utf-8", newline="") as file:
             writer = csv.writer(file, lineterminator="\n")
@@ -107,11 +119,15 @@ def read_rows(directory, name, columns):
         for line, row in enumerate(reader, 2):
             if len(row) != len(columns):
                 raise ValueError(f"{name}.csv line {line} has an unexpected column count")
+            # Preserve text IDs and convert numeric cells for SQLite. A blank
+            # numeric cell becomes NULL in the database.
             yield tuple(value if column in TEXT_COLUMNS else int(value) if value else None
                         for column, value in zip(columns, row, strict=True))
 
 
 def load(directory, database):
+    # Revision and specimen files identify the two-test format. The older
+    # width-only format uses inspection.csv.
     quality_files = set(QUALITY_COLUMNS) - set(COLUMNS)
     has_quality = any((directory / f"{name}.csv").exists() for name in quality_files)
     if has_quality and (directory / "inspection.csv").exists():
@@ -126,6 +142,8 @@ def load(directory, database):
         schema = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
         if has_quality:
             schema += "\n" + Path(__file__).with_name("quality.sql").read_text(encoding="utf-8")
+        # Create tables and check the whole import in a single transaction.
+        # Any error rolls back the transaction.
         with conn:
             conn.executescript("BEGIN IMMEDIATE;\n" + schema)
             existing = conn.execute("SELECT COUNT(*) FROM shift").fetchone()[0]
@@ -134,6 +152,7 @@ def load(directory, database):
             for name, columns in tables.items():
                 fields = ", ".join(columns)
                 if existing:
+                    # A second load verifies that the same rows are already stored.
                     stored = conn.execute(f"SELECT {fields} FROM {name}").fetchall()
                     if sorted(stored, key=repr) != sorted(records[name], key=repr):
                         raise ValueError("This database contains a different pilot. Choose a new file.")
@@ -153,6 +172,7 @@ def has_quality_records(conn):
 
 
 def validate_quality(conn):
+    # Check that every revision has both tests and every pilot part has a specimen.
     missing_specs = conn.execute("""
         SELECT revision_id FROM product_revision
         LEFT JOIN test_spec USING (revision_id)
@@ -163,6 +183,7 @@ def validate_quality(conn):
         SELECT p.part_id FROM part AS p LEFT JOIN specimen AS s USING (part_id)
         WHERE s.specimen_id IS NULL LIMIT 1
     """).fetchone()
+    # Pilot readings must be taken between the end of inspection and shift cutoff.
     wrong_test_time = conn.execute("""
         SELECT s.part_id
         FROM test_measurement AS m JOIN specimen AS s USING (specimen_id)
@@ -193,6 +214,8 @@ def report(database):
                 SELECT part_id, result AS outcome FROM inspection WHERE measured_s <= ?
             """
             quality_params = (cutoff,)
+        # Count every released part. Acceptance requires a pass and a packing
+        # finish at or before cutoff.
         released, completed, failed, accepted = conn.execute(f"""
             SELECT COUNT(*), COUNT(packing.finished_s),
                    COUNT(CASE WHEN q.outcome = 'fail' THEN 1 END),
@@ -203,6 +226,7 @@ def report(database):
                 AND packing.station = 'packing' AND packing.finished_s <= ?
             WHERE p.shift_id = ? AND p.released_s < ?
         """, (*quality_params, cutoff, shift_id, cutoff)).fetchone()
+        # For a part still in the queue, count the time it had waited by cutoff.
         stations = conn.execute("""
             SELECT station, COUNT(finished_s),
                    SUM(CASE WHEN started_s IS NULL THEN 1 ELSE 0 END),
@@ -229,6 +253,8 @@ def trace(database, specimen_id):
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
         if not has_quality_records(conn):
             raise ValueError("Generate and load a pilot with product testing to use trace.")
+        # Look up the selected specimen and each reading against its test limit.
+        # The question mark binds the requested ID as a SQL value.
         specimen = conn.execute("""
             SELECT revision_id, phase, part_id, outcome
             FROM specimen_outcome WHERE specimen_id = ?
@@ -240,6 +266,7 @@ def trace(database, specimen_id):
             SELECT test_code, value, unit, lower_limit, upper_limit, outcome
             FROM test_outcome WHERE specimen_id = ? ORDER BY test_code
         """, (specimen_id,)).fetchall()
+        # Only pilot specimens have a part ID and production station history.
         operations = conn.execute("""
             SELECT station, arrived_s, started_s, finished_s
             FROM operation WHERE part_id = ? ORDER BY arrived_s
@@ -259,6 +286,7 @@ def trace(database, specimen_id):
 
 
 def main():
+    # Map the four terminal commands to the matching pipeline steps.
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     gen = commands.add_parser("generate")

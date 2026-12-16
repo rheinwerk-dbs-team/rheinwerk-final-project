@@ -1,0 +1,132 @@
+Darwin arm64 | Python 3.14.8 | SQLite 3.53.1 | DuckDB 1.5.6
+Both engines group the same flat station data and fetch every output row.
+Per dataset: 5 warm-up rounds, 21 timed rounds, alternating engine order.
+The seed-42 rows match the Part 5 CSV exactly.
+Generated history uses seeds 42–161, one unique shift ID per seed.
+
+pilot: 1 shift(s), 5 matching rows and 5 matching groups
+Null counts by column: shift_id=0, station=0, finished=0, waiting=0, active=0, wait_s=0, arrivals=0, downtime_s=0
+SQLite reporting copy: 8,192 bytes
+Parquet with Zstandard: 1,397 bytes
+Export (SQLite read, transfer and Parquet write): 14.325 ms
+SQLite group query: 0.018 ms median (0.013–0.029 ms)
+DuckDB group query: 0.673 ms median (0.600–0.825 ms)
+SQLite plan
+  SCAN station_report
+  USE TEMP B-TREE FOR GROUP BY
+DuckDB plan
+┌───────────────────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│  read_parquet.station ASC │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│          sum(#1)          │
+│          sum(#2)          │
+│          sum(#3)          │
+│          sum(#4)          │
+│          sum(#5)          │
+│          sum(#6)          │
+│                           │
+│          ~3 rows          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│          station          │
+│          finished         │
+│          waiting          │
+│           active          │
+│           wait_s          │
+│          arrivals         │
+│         downtime_s        │
+│                           │
+│          ~5 rows          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│        READ_PARQUET       │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│          station          │
+│          finished         │
+│          waiting          │
+│           active          │
+│           wait_s          │
+│          arrivals         │
+│         downtime_s        │
+│                           │
+│          ~5 rows          │
+└───────────────────────────┘
+
+
+history: 120 shift(s), 600 matching rows and 5 matching groups
+Null counts by column: shift_id=0, station=0, finished=0, waiting=0, active=0, wait_s=0, arrivals=0, downtime_s=0
+SQLite reporting copy: 32,768 bytes
+Parquet with Zstandard: 4,777 bytes
+Export (SQLite read, transfer and Parquet write): 379.360 ms
+SQLite group query: 0.197 ms median (0.179–0.299 ms)
+DuckDB group query: 0.906 ms median (0.719–2.375 ms)
+SQLite plan
+  SCAN station_report
+  USE TEMP B-TREE FOR GROUP BY
+DuckDB plan
+┌───────────────────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│  read_parquet.station ASC │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│          sum(#1)          │
+│          sum(#2)          │
+│          sum(#3)          │
+│          sum(#4)          │
+│          sum(#5)          │
+│          sum(#6)          │
+│                           │
+│         ~379 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│          station          │
+│          finished         │
+│          waiting          │
+│           active          │
+│           wait_s          │
+│          arrivals         │
+│         downtime_s        │
+│                           │
+│         ~600 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│        READ_PARQUET       │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│          station          │
+│          finished         │
+│          waiting          │
+│           active          │
+│           wait_s          │
+│          arrivals         │
+│         downtime_s        │
+│                           │
+│         ~600 rows         │
+└───────────────────────────┘
