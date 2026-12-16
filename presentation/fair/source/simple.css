@@ -146,3 +146,44 @@ header{padding:2.1vh 0}#counter{font-size:.87em;letter-spacing:.13em;color:var(-
 
 #space:has(.s8){padding-block:1.75vh}
 @media(max-width:600px){#space:has(.s6){padding-block:.65em}.raceHead span:last-child{white-space:normal}}
+
+#database{padding:.49em .86em;color:var(--mint);font-size:.92em;border:1px solid #61897e;background:#112b32}
+#database[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+#dbSheet{padding-bottom:.8em}
+#dbSheet .dbTools,#dbSheet .dbNav,#dbSheet .examples,.dbResult{display:flex;align-items:center;gap:.75em;flex-wrap:wrap}
+#dbSheet .dbTools h1,.pager span{margin-right:auto}
+#dbSheet .dbNav{border-bottom:1px solid var(--line);margin-bottom:1.2em;gap:1.45em}
+.dbNav button{padding:.6em 0;border-radius:0;color:var(--ash);border-bottom:3px solid transparent}
+.dbNav button[aria-pressed=true]{color:var(--paper);border-color:var(--sun)}
+#dbBody input,#dbBody select{padding:.52em .7em;border:1px solid #66808d;border-radius:.32em;background:#081823;color:var(--paper);min-width:0;max-width:100%;cursor:auto}
+#dbBody input{width:14em}#dbBody select{cursor:pointer}
+#dbBody input::placeholder{color:#aac0ce}
+#dbBody .examples{margin:.65em 0 1.15em}
+.examples button{color:var(--mint);font-size:.9em;padding:.35em 0;margin-right:.65em}
+.examples button:hover,.dbNav button:hover{color:var(--sun)}
+.dbResult{margin:.5em 0;justify-content:space-between}
+.dbResult h2{margin:0;font-size:2em}
+.dbResult strong{color:#feb289}.dbResult strong.good{color:var(--mint)}
+#dbSheet p{margin:.3em 0 .7em;font-size:1.03em}
+#dbSheet h3{margin:.85em 0 .2em;font-size:1.42em}
+#dbSheet h3 small{font:500 .56em var(--mono);color:var(--ash)}
+#dbSheet .dataScroll{overflow:auto;max-width:100%}
+#dbSheet table{margin:.1em 0;white-space:nowrap;width:100%}
+#dbSheet :is(th,td){padding:.43em .7em}
+#dbSheet th{background:#1b3341;color:var(--paper)}
+#dbSheet tr:hover{background:#254251}
+#dbSheet summary{cursor:pointer;color:var(--mint);margin-top:1.2em}
+#dbBody .pager{margin:.9em 0 .6em}
+#dbBody .primary{padding:.61em 1em}
+#dbBody button:disabled{opacity:.45}
+@media(max-width:850px){#database{font-size:.88em}#dbSheet .dbTools{gap:.5em}#dbSheet .examples{gap:.2em .6em}}
+@media(max-width:570px){
+ header{gap:.45em}#database,#evidence{padding:.55em .57em;font-size:.84em}header #counter{font-size:.71em}
+ #dbSheet .dbTools h1{font-size:1.85em}#dbSheet .dbTools label{width:100%}
+ #dbBody input,#dbBody select{flex:1;min-width:9em}
+ #dbSheet .examples button{font-size:.85em;margin-right:.35em}
+ #dbSheet table{font-size:.86em}#dbSheet h3{font-size:1.32em}
+ #dbSheet .dbNav{margin:.4em 0 1em}
+ #dbSheet :is(th,td){padding:.5em .48em}
+}
+@media(max-width:420px){header #counter{display:none}header .brand{font-size:1.3em}#dbSheet .dbTools h1{font-size:1.55em}#dbSheet .dbTools button{font-size:.8em}}

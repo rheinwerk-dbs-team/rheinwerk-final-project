@@ -9,7 +9,7 @@ try{
  await p.goto(url);await p.waitForSelector('.truck');await p.evaluate(()=>document.fonts.ready);
  const screen=async i=>{
   assert.equal(await p.evaluate(()=>page),i-1);
-  assert.equal(await p.locator('button,dialog,input,a,select').count(),1);assert.ok(await p.isVisible('#evidence'));
+  assert.equal(await p.locator('button,dialog,input,a,select').count(),2);assert.ok(await p.isVisible('#database'));assert.ok(await p.isVisible('#evidence'));
   assert.ok((await p.locator('#module').innerText()).toLowerCase().includes('module'));
   const [ww,hh]=await p.evaluate(()=>[document.body.scrollWidth,document.body.scrollHeight]);
   if(ww>p.viewportSize().width||hh>p.viewportSize().height)console.log(p.viewportSize().width,i,ww,hh);
@@ -24,6 +24,31 @@ try{
   if(i===8)assert.ok((await p.locator('.proofSheet').innerText()).includes('420'));
   if([3,5,6,8].includes(i))await snap('evidence'+i);
   await p.click('#evidence');await screen(i);
+  if(i===5){
+   await p.click('#database');await p.waitForSelector('#dbRecord');
+   const record=()=>p.locator('#dbRecord').innerText();
+   assert.match(await record(),/165 µm/);await snap('db');
+   await p.click('[data-housing="0329"]');assert.match(await record(),/On pickup list/);
+   await p.fill('#findID','600');await p.press('#findID','Enter');assert.match(await record(),/Waiting at machining/);
+   await p.click('[data-housing="proto-02"]');assert.match(await record(),/Prototype sample/);
+   await p.fill('#findID','bad id');await p.press('#findID','Enter');assert.match(await record(),/No matching/);
+   await p.click('#tableTab');assert.match(await p.locator('#dbRange').innerText(),/250 rows/);
+   await p.click('#later');assert.match(await p.locator('#dbRange').innerText(),/13–24/);
+   await p.click('#earlier');
+   for(const option of await p.locator('#dbObject option').allTextContents()){
+    await p.selectOption('#dbObject',{label:option});
+    assert.ok((await p.locator('#definition').textContent()).includes('CREATE'));
+   }
+   await p.selectOption('#dbObject',{label:'recheck_priority · view'});await snap('tables');
+   await p.fill('#dbSearch','0326');assert.equal(await p.locator('#dbTable tbody tr').count(),1);
+   const [download]=await Promise.all([p.waitForEvent('download'),p.click('#saveDB')]);
+   if(process.env.CHECK_EXPORT)await download.saveAs(process.env.CHECK_EXPORT);
+   assert.equal(await p.evaluate(()=>total()),250);
+   await p.click('#traceTab');await p.click('#database');await screen(i);
+   await p.keyboard.press('d');await p.click('#evidence');await p.waitForSelector('.proofSheet');
+   assert.ok((await p.locator('#space').innerText()).includes('release_gate'));
+   await p.keyboard.press('Escape');await screen(i)
+  }
   if(i===3)assert.deepEqual(await p.evaluate(()=>checks.map(x=>[x.part_id,x.margin_um])),[[329,1],[326,5]]);
   if(i===5)assert.equal(await p.evaluate(()=>total()),250);
   if(i===8)assert.deepEqual(await p.locator('.lane .num').allTextContents(),['314','337','364','396']);
@@ -35,6 +60,11 @@ try{
   await p.setViewportSize({width,height});
   for(let i=1;i<=9;i++){
    await p.evaluate(i=>go(i-1),i);await screen(i);
+   if(width===420&&i===5){
+    await p.click('#database');await snap('phoneDB');assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    await p.click('#tableTab');assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    await p.keyboard.press('Escape');await screen(i);
+   }
    if(width===420){
     await p.keyboard.press('e');assert.ok(await p.isVisible('.proofSheet'));assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),'evidence width '+i);await p.keyboard.press('Escape');
    }

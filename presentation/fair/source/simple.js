@@ -120,7 +120,7 @@ function loadPilot(engine){
 function go(i){
  if(i<0||i>=screens.length)return;
  cancelAnimationFrame(frame);clearTimeout(loop);page=i;
- setEvidence(false);$('evidence').blur();
+ setDatabase(false);setEvidence(false);$('evidence').blur();$('database').blur();
  const [,module,summary,view]=screens[i];
  $('counter').textContent=number(i+1)+' / '+screens.length;
  $('module').textContent=module;$('tool').textContent=summary;
@@ -139,11 +139,15 @@ function boot(engine){
  const jump=Number(location.hash.slice(1))||Number(args.get('scene'))||1;
  go(Math.max(0,Math.min(screens.length-1,Math.trunc(jump)-1)));
  $('evidence').onclick=toggleEvidence;
+ $('database').onclick=toggleDatabase;
  document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+  if(e.key==='Escape'&&showingDatabase){go(page);e.preventDefault();return}
+  if(e.target.closest('input,select,textarea,summary'))return;
+  if(e.key.toLowerCase()==='d'){toggleDatabase();e.preventDefault();return}
   if(e.key.toLowerCase()==='e'||(e.key==='Escape'&&showingEvidence)){toggleEvidence();e.preventDefault();return}
   if(e.target.closest('button')&&['Enter',' '].includes(e.key))return;
-  if(showingEvidence)return;
+  if(showingDatabase||showingEvidence)return;
   if(['ArrowRight','ArrowDown','PageDown','Enter',' '].includes(e.key))go(page+1);
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key))go(page-1);
   else if(e.key==='Home')go(0);
@@ -154,10 +158,10 @@ function boot(engine){
   e.preventDefault()
  });
  let origin;
- document.addEventListener('pointerdown',e=>{origin=!showingEvidence&&!e.target.closest('button')&&e.isPrimary&&e.button===0?[e.clientX,e.clientY]:null});
+ document.addEventListener('pointerdown',e=>{origin=!showingDatabase&&!showingEvidence&&!e.target.closest('button')&&e.isPrimary&&e.button===0?[e.clientX,e.clientY]:null});
  document.addEventListener('pointercancel',()=>origin=null);
  document.addEventListener('pointerup',e=>{
-  if(!origin||!e.isPrimary||e.button!==0||showingEvidence||e.target.closest('button'))return;
+  if(!origin||!e.isPrimary||e.button!==0||showingDatabase||showingEvidence||e.target.closest('button'))return;
   const dx=e.clientX-origin[0],dy=e.clientY-origin[1];origin=null;
   if(Math.abs(dy)>18||window.getSelection()?.toString())return;
   go(page+(Math.abs(dx)>45?(dx<0?1:-1):e.clientX<innerWidth*.22?-1:1))

@@ -385,12 +385,54 @@ header{padding:2.1vh 0}#counter{font-size:.87em;letter-spacing:.13em;color:var(-
 
 #space:has(.s8){padding-block:1.75vh}
 @media(max-width:600px){#space:has(.s6){padding-block:.65em}.raceHead span:last-child{white-space:normal}}
+
+#database{padding:.49em .86em;color:var(--mint);font-size:.92em;border:1px solid #61897e;background:#112b32}
+#database[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+#dbSheet{padding-bottom:.8em}
+#dbSheet .dbTools,#dbSheet .dbNav,#dbSheet .examples,.dbResult{display:flex;align-items:center;gap:.75em;flex-wrap:wrap}
+#dbSheet .dbTools h1,.pager span{margin-right:auto}
+#dbSheet .dbNav{border-bottom:1px solid var(--line);margin-bottom:1.2em;gap:1.45em}
+.dbNav button{padding:.6em 0;border-radius:0;color:var(--ash);border-bottom:3px solid transparent}
+.dbNav button[aria-pressed=true]{color:var(--paper);border-color:var(--sun)}
+#dbBody input,#dbBody select{padding:.52em .7em;border:1px solid #66808d;border-radius:.32em;background:#081823;color:var(--paper);min-width:0;max-width:100%;cursor:auto}
+#dbBody input{width:14em}#dbBody select{cursor:pointer}
+#dbBody input::placeholder{color:#aac0ce}
+#dbBody .examples{margin:.65em 0 1.15em}
+.examples button{color:var(--mint);font-size:.9em;padding:.35em 0;margin-right:.65em}
+.examples button:hover,.dbNav button:hover{color:var(--sun)}
+.dbResult{margin:.5em 0;justify-content:space-between}
+.dbResult h2{margin:0;font-size:2em}
+.dbResult strong{color:#feb289}.dbResult strong.good{color:var(--mint)}
+#dbSheet p{margin:.3em 0 .7em;font-size:1.03em}
+#dbSheet h3{margin:.85em 0 .2em;font-size:1.42em}
+#dbSheet h3 small{font:500 .56em var(--mono);color:var(--ash)}
+#dbSheet .dataScroll{overflow:auto;max-width:100%}
+#dbSheet table{margin:.1em 0;white-space:nowrap;width:100%}
+#dbSheet :is(th,td){padding:.43em .7em}
+#dbSheet th{background:#1b3341;color:var(--paper)}
+#dbSheet tr:hover{background:#254251}
+#dbSheet summary{cursor:pointer;color:var(--mint);margin-top:1.2em}
+#dbBody .pager{margin:.9em 0 .6em}
+#dbBody .primary{padding:.61em 1em}
+#dbBody button:disabled{opacity:.45}
+@media(max-width:850px){#database{font-size:.88em}#dbSheet .dbTools{gap:.5em}#dbSheet .examples{gap:.2em .6em}}
+@media(max-width:570px){
+ header{gap:.45em}#database,#evidence{padding:.55em .57em;font-size:.84em}header #counter{font-size:.71em}
+ #dbSheet .dbTools h1{font-size:1.85em}#dbSheet .dbTools label{width:100%}
+ #dbBody input,#dbBody select{flex:1;min-width:9em}
+ #dbSheet .examples button{font-size:.85em;margin-right:.35em}
+ #dbSheet table{font-size:.86em}#dbSheet h3{font-size:1.32em}
+ #dbSheet .dbNav{margin:.4em 0 1em}
+ #dbSheet :is(th,td){padding:.5em .48em}
+}
+@media(max-width:420px){header #counter{display:none}header .brand{font-size:1.3em}#dbSheet .dbTools h1{font-size:1.55em}#dbSheet .dbTools button{font-size:.8em}}
 </style></head>
 <body><main id="console">
 <header><div class="brand"><svg viewBox="0 0 64 34" aria-hidden="true"><path fill="currentColor" d="M0 33 16 1h12L12 33zm18 0L34 1h12L30 33zm18 0L52 1h12L48 33z"/></svg>RHEINWERK</div>
 <div class="type mode"><b></b> SIMULATED SHIFT</div>
 <div class="grow"></div>
 
+<button id="database" type="button" aria-pressed="false" aria-controls="space">Database</button>
 <button id="evidence" type="button" aria-pressed="false" aria-controls="space">Evidence</button><div class="type" id="counter"></div></header>
 <div id="space" role="region" aria-label="Presentation" aria-live="polite"></div>
 <footer><span id="module"></span><span id="tool"></span></footer>
@@ -810,7 +852,7 @@ function setEvidence(open){
 function toggleEvidence(){
  if(showingEvidence){go(page);return}
  cancelAnimationFrame(frame);clearTimeout(loop);
- setEvidence(true);
+ setDatabase(false);setEvidence(true);
  $('space').innerHTML='<article class="proofSheet">'+label()+proofFor(page)+'</article>';
  window.scrollTo(0,0);
 }
@@ -876,6 +918,110 @@ FROM moves GROUP BY seconds ORDER BY seconds`;
    '<p>Only 250 are cleared now. We verified that the 350 planned IDs do not overlap the first pickup. Actual production and inspection still have to happen.</p>'+sql(bundle.rollup))
  }
 }
+
+// Read-only access to the completed simulated pilot. Navigation never advances the pitch.
+let showingDatabase=false;
+function setDatabase(active){
+ showingDatabase=active;
+ $('database').textContent=active?'Back to pitch':'Database';
+ $('database').setAttribute('aria-pressed',String(active));
+}
+function toggleDatabase(){
+ if(showingDatabase){go(page);return}
+ cancelAnimationFrame(frame);clearTimeout(loop);
+ setEvidence(false);setDatabase(true);
+ $('space').innerHTML=`<article id="dbSheet" class="proofSheet">
+ <div class="tag">SQLite &nbsp; / &nbsp; After both rechecks</div>
+ <div class="dbTools"><h1>Pilot database</h1>
+ <button id="saveDB" class="secondary small">Download .sqlite ↓</button></div>
+ <div class="dbNav"><button id="traceTab">Trace a housing</button><button id="tableTab">Browse tables</button></div>
+ <div id="dbBody"></div></article>`;
+ $('traceTab').onclick=showTrace;
+ $('tableTab').onclick=browseTables;
+ $('saveDB').onclick=()=>{
+  // SQL.js export reopens its connection, so restore the connection-level foreign key setting.
+  const bytes=db.export();db.exec('PRAGMA foreign_keys=ON');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.sqlite3'}));
+  link.download='RheinWerk-pilot.sqlite';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000);
+ };
+ showTrace();window.scrollTo(0,0)
+}
+function selectDbTab(name){
+ for(const id of ['traceTab','tableTab'])$(id).setAttribute('aria-pressed',String(name===id))
+}
+const scrollTable=(heads,rows)=>'<div class="dataScroll">'+table(heads,rows)+'</div>';
+function showTrace(){
+ selectDbTab('traceTab');
+ const presets=[['0326','Blocked'],['0329','Cleared'],['0600','Waiting'],['proto-02','Prototype']];
+ $('dbBody').innerHTML=`<form class="dbTools" id="findForm">
+ <label for="findID">Housing ID</label><input id="findID" autocomplete="off" maxlength="24" placeholder="0326 or proto-02" required>
+ <button type="submit" class="primary">Look up</button></form>
+ <div class="examples">${presets.map(([id,label])=>'<button data-housing="'+id+'">'+label+' · '+id+'</button>').join('')}</div>
+ <div id="dbRecord" aria-live="polite"></div>`;
+ const run=input=>{
+  const raw=input.trim().toLowerCase();
+  const id=/^(pilot-)?\d{1,4}$/.test(raw)?'pilot-'+raw.replace('pilot-','').padStart(4,'0'):raw;
+  const r=one('SELECT * FROM release_check WHERE specimen_id=?',[id]);
+  const output=$('dbRecord');
+  if(!r){output.textContent='No matching ID. Try 0001 to 0600, or proto-01 to proto-03.';return}
+  const picked=scalar('SELECT COUNT(*) FROM manifest WHERE specimen_id=?',[id]);
+  const t=ask('SELECT * FROM test_outcome WHERE specimen_id=? ORDER BY test_code',[id]);
+  const rank=one('SELECT priority,margin_um FROM recheck_priority WHERE specimen_id=?',[id]);
+  const ops=ask('SELECT * FROM operation WHERE part_id=? ORDER BY arrived_s',[r.part_id]);
+  const msg=r.phase==='prototype'?'Prototype sample. Excluded from the pilot and pickup.':
+   r.status==='failed recheck'?'Recheck '+r.new_fit+' µm exceeded the '+r.upper_limit+' µm limit. SQLite blocked this ID.':
+   picked?(r.new_fit!==null?'Recheck '+r.new_fit+' µm passed. ':'')+'Approved for the first pickup.':
+   r.status==='hold'?'The gauge alert put this housing on hold. An independent recheck is pending.':
+   r.status==='original reject'?'The housing failed the initial inspection. See the test results below.':
+   !ops.length?'No station visit recorded.':ops.at(-1).started_s===null?'Waiting at '+ops.at(-1).station+' when the shift ended.':'Still at '+ops.at(-1).station+' when the shift ended.';
+  const verdict=r.phase==='prototype'?'Prototype':picked?'On pickup list':'Off pickup list';
+  output.innerHTML='<div class="dbResult"><h2>'+esc(id)+'</h2><strong class="'+(picked?'good':'')+'">'+verdict+'</strong></div>'+
+   '<p>'+esc(msg)+(rank?' &nbsp; Priority #'+rank.priority+' of 44.':'')+'</p>'+
+   '<h3>Quality checks &nbsp; <small>µm</small></h3>'+
+   scrollTable(['Test','Allowed','Original','First result','Recheck'],t.map(x=>[x.test_code,x.lower_limit+'–'+x.upper_limit,x.value??'—',x.outcome,x.test_code==='fit'?(r.new_fit??'—'):'—']))+
+   (ops.length?'<h3>Station history &nbsp; <small>seconds from shift start</small></h3>'+
+   scrollTable(['Station','Arrival','Start','Finish','Wait (s)'],ops.map(o=>[o.station,o.arrived_s,o.started_s??'—',o.finished_s??'—',(o.started_s??27000)-o.arrived_s])):'')+
+   '<details><summary>Show lookup SQL</summary><pre>SELECT * FROM release_check WHERE specimen_id = ?;\nSELECT * FROM test_outcome WHERE specimen_id = ? ORDER BY test_code;\nSELECT * FROM operation WHERE part_id = ? ORDER BY arrived_s;\nSELECT COUNT(*) FROM manifest WHERE specimen_id = ?;</pre></details>'
+ };
+ $('findForm').onsubmit=e=>{e.preventDefault();run($('findID').value)};
+ for(const b of document.querySelectorAll('[data-housing]'))b.onclick=()=>{run($('findID').value=b.dataset.housing)};
+ run($('findID').value=page===5?'0600':page===3?'0329':'0326')
+}
+function browseTables(){
+ selectDbTab('tableTab');
+ const objects=ask("SELECT name,type,sql FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' ORDER BY name");
+ const defaults=['part','release_check','recheck_priority','recheck','manifest','operation','station_report','moves','history'];
+ $('dbBody').innerHTML=`<div class="dbTools">
+ <label for="dbObject">Table or view</label><select id="dbObject">${objects.map((o,i)=>'<option value="'+i+'">'+esc(o.name)+' · '+o.type+'</option>').join('')}</select>
+ <input id="dbSearch" type="search" aria-label="Filter rows" placeholder="Filter any column" maxlength="80"></div>
+ <div class="dbTools pager"><span id="dbRange"></span><button id="earlier" class="secondary small">Previous</button><button id="later" class="secondary small">Next</button></div>
+ <div id="dbTable"></div><details><summary>Show table or view definition</summary><pre id="definition"></pre></details>`;
+ const limit=12;
+ let offset=0,all=[],cols=[],filtered=[];
+ const draw=()=>{
+  $('dbRange').textContent=(filtered.length?offset+1:0)+'–'+Math.min(offset+limit,filtered.length)+' of '+filtered.length+' rows';
+  $('earlier').disabled=offset===0;$('later').disabled=offset+limit>=filtered.length;
+  $('dbTable').innerHTML=filtered.length?scrollTable(cols,filtered.slice(offset,offset+limit).map(r=>r.map(v=>v??'NULL'))):'<p>No matching rows.</p>';
+ };
+ const filter=()=>{
+  const text=$('dbSearch').value.toLowerCase().trim();
+  filtered=text?all.filter(row=>row.some(v=>String(v??'NULL').toLowerCase().includes(text))):all;
+  offset=0;draw()
+ };
+ const load=()=>{
+  const o=objects[$('dbObject').selectedIndex];
+  const name='"'+o.name.replaceAll('"','""')+'"';
+  const data=db.exec('SELECT * FROM '+name+(o.name==='recheck_priority'?' ORDER BY priority':''))[0];
+  all=data?.values??[];cols=data?.columns??[];
+  $('definition').textContent=o.sql;$('dbSearch').value='';filter()
+ };
+ $('dbObject').selectedIndex=Math.max(0,objects.findIndex(o=>o.name===defaults[page]));
+ $('dbObject').onchange=load;$('dbSearch').oninput=filter;
+ $('earlier').onclick=()=>{offset-=limit;draw()};$('later').onclick=()=>{offset+=limit;draw()};
+ load()
+}
+
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let frame,loop,original,alertData,initial,checks,queue,prep,scenarios,stationHistory,visits,held;
@@ -999,7 +1145,7 @@ function loadPilot(engine){
 function go(i){
  if(i<0||i>=screens.length)return;
  cancelAnimationFrame(frame);clearTimeout(loop);page=i;
- setEvidence(false);$('evidence').blur();
+ setDatabase(false);setEvidence(false);$('evidence').blur();$('database').blur();
  const [,module,summary,view]=screens[i];
  $('counter').textContent=number(i+1)+' / '+screens.length;
  $('module').textContent=module;$('tool').textContent=summary;
@@ -1018,11 +1164,15 @@ function boot(engine){
  const jump=Number(location.hash.slice(1))||Number(args.get('scene'))||1;
  go(Math.max(0,Math.min(screens.length-1,Math.trunc(jump)-1)));
  $('evidence').onclick=toggleEvidence;
+ $('database').onclick=toggleDatabase;
  document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+  if(e.key==='Escape'&&showingDatabase){go(page);e.preventDefault();return}
+  if(e.target.closest('input,select,textarea,summary'))return;
+  if(e.key.toLowerCase()==='d'){toggleDatabase();e.preventDefault();return}
   if(e.key.toLowerCase()==='e'||(e.key==='Escape'&&showingEvidence)){toggleEvidence();e.preventDefault();return}
   if(e.target.closest('button')&&['Enter',' '].includes(e.key))return;
-  if(showingEvidence)return;
+  if(showingDatabase||showingEvidence)return;
   if(['ArrowRight','ArrowDown','PageDown','Enter',' '].includes(e.key))go(page+1);
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key))go(page-1);
   else if(e.key==='Home')go(0);
@@ -1033,10 +1183,10 @@ function boot(engine){
   e.preventDefault()
  });
  let origin;
- document.addEventListener('pointerdown',e=>{origin=!showingEvidence&&!e.target.closest('button')&&e.isPrimary&&e.button===0?[e.clientX,e.clientY]:null});
+ document.addEventListener('pointerdown',e=>{origin=!showingDatabase&&!showingEvidence&&!e.target.closest('button')&&e.isPrimary&&e.button===0?[e.clientX,e.clientY]:null});
  document.addEventListener('pointercancel',()=>origin=null);
  document.addEventListener('pointerup',e=>{
-  if(!origin||!e.isPrimary||e.button!==0||showingEvidence||e.target.closest('button'))return;
+  if(!origin||!e.isPrimary||e.button!==0||showingDatabase||showingEvidence||e.target.closest('button'))return;
   const dx=e.clientX-origin[0],dy=e.clientY-origin[1];origin=null;
   if(Math.abs(dy)>18||window.getSelection()?.toString())return;
   go(page+(Math.abs(dx)>45?(dx<0?1:-1):e.clientX<innerWidth*.22?-1:1))

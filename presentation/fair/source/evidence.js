@@ -8,7 +8,7 @@ function setEvidence(open){
 function toggleEvidence(){
  if(showingEvidence){go(page);return}
  cancelAnimationFrame(frame);clearTimeout(loop);
- setEvidence(true);
+ setDatabase(false);setEvidence(true);
  $('space').innerHTML='<article class="proofSheet">'+label()+proofFor(page)+'</article>';
  window.scrollTo(0,0);
 }

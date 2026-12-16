@@ -12,6 +12,7 @@ def section(start,end):
 engine=original[original.index('<script>'):original.index(';</script><script>',original.index('<script>const bundle='))+10]
 base=original[:original.index('<button class="nav"')].replace('· Live','· Pitch').replace('</style>',read('simple.css')+'</style>')
 html=base+"""
+<button id="database" type="button" aria-pressed="false" aria-controls="space">Database</button>
 <button id="evidence" type="button" aria-pressed="false" aria-controls="space">Evidence</button><div class="type" id="counter"></div></header>
 <div id="space" role="region" aria-label="Presentation" aria-live="polite"></div>
 <footer><span id="module"></span><span id="tool"></span></footer>
@@ -30,8 +31,8 @@ floor='\n'.join(l for l in floor.splitlines() if 'if(!inline)' not in l)
 # Stretch the animation timeline without changing the model's station times.
 common+=floor.replace("Math.max(0,now-start)", "Math.max(0,(now-start)/1.7)")
 common+='\n'+read('evidence.js')
-script=common+'\n'+read('simple.js')
-assert not any(x in script for x in ['<button','<dialog','<input','alert(','render()'])
+script=common+read('database.js')+'\n'+'\n'+read('simple.js')
+assert not any(x in script for x in ['<dialog','alert(','render()'])
 html+='<script>'+script+'</script></body></html>'
 html='\n'.join(line.rstrip() for line in html.split('\n'))+'\n'
 (out/'The 250th Housing.html').write_text(html,encoding='utf-8')
