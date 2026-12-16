@@ -2,7 +2,7 @@
 
 **The 250th Housing** · [Presentation](../presentation/fair/README.md) · [Speaking script](PRESENTATION-PLAYBOOK.md) · [Original module outline](MODULE-OUTLINE.md)
 
-The customer’s truck needs 250 housings today. We have packed 293. Just before dispatch, the quality team calls. Would you still sign the release?
+The customer’s truck needs 250 housings today. We have packed 293. Just before dispatch, the quality team calls. Would you still sign the release? The nine-screen pitch follows the quality decision and ends with the change we recommend testing on the line.
 
 ## The new contract
 
@@ -78,6 +78,6 @@ Mohamed proposes checking the job ticket and staging the next blank while the ma
 | 10 s | 364 | 420 / 500 |
 | 15 s | 396 | 500 / 500 |
 
-## The customer decision
+## Why test 15 seconds first?
 
 We missed 600 in one shift. Ask the customer to take 250 now and provisionally plan [350 more](../presentation/fair/evidence/proposed-next-350.csv) for another staffed shift. We recommend timing a 15-second transfer on the line because 10 seconds missed 80 of the 500 matched trials. The [simulation](../presentation/fair/evidence/capacity.csv) assumes a verified gauge, 50 minutes reserved for reviews, two stops totalling 14 minutes and up to 250 new blanks. None of the suspect stock counts toward the 350. Confirm the new preparation load, quality and pickup time before promising delivery. The model cannot guarantee a real shipment.

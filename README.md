@@ -8,7 +8,7 @@ HSBI Databases final project. The factory, specifications, and records are ficti
 
 **[Download the offline pitch](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/raw/refs/heads/main/presentation/fair/RheinWerk-Pitch.zip)** · [Preview the PDF](presentation/fair/The%20250th%20Housing.pdf) · [Read the story](docs/STORYLINE.md) · [Presenter playbook](docs/PRESENTATION-PLAYBOOK.md) · [Code and evidence](presentation/fair/README.md)
 
-Extract the ZIP and open the HTML file in a browser. Use the arrow keys to advance and F for full screen. The ten-screen pitch follows the first pickup of 250 housings and a proposed second pickup of 350. The table below refers to the [original 14-slide module outline](docs/MODULE-OUTLINE.md).
+Extract the ZIP and open the HTML file in a browser. Use the arrow keys to advance and F for full screen. The nine-screen pitch shows how we cleared 250 housings and why we would test moving 15 seconds of setup work to deliver the remaining 350. Choose Evidence at the top of any screen for the supporting records. The table below refers to the [original 14-slide module outline](docs/MODULE-OUTLINE.md).
 
 ## Team
 

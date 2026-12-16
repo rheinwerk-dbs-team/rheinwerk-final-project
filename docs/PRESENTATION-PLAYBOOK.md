@@ -2,7 +2,7 @@
 
 [Open the fair materials](../presentation/fair/README.md) · [Story](STORYLINE.md)
 
-Gaber owns the customer decision and the clock. Nassar leads the production analysis. Lyon handles quality, Mohamed tests process changes, Adam checks the database, and Mahmoud compares simulated shifts. Allow ten minutes for the pitch and five for questions. Press Home between groups. Use the PDF if the browser fails.
+Gaber owns the customer decision and the clock. Nassar leads the production analysis. Lyon handles quality, Mohamed tests process changes, Adam checks the database, and Mahmoud compares simulated shifts. Allow ten minutes for the pitch and five for questions. The Evidence button shows supporting records in place. Press Escape to return. Press Home between groups. Use the PDF if the browser fails.
 
 ## Screen 1 · 0:00–1:00   Gaber, project owner
 
@@ -90,32 +90,22 @@ The original process reached 350 zero times. Moving five seconds worked twice. T
 
 source/pilot/capacity.py and capacity.csv. The handoff starts with 226 queued and one part already machining. Up to 250 new blanks arrive at 45-second intervals. SELECT seconds, SUM(packed >= 350), COUNT(*) FROM moves GROUP BY seconds. Seeds 42 through 541.
 
-## Screen 9 · 6:45–8:25   Nassar
+## Screen 9 · 6:45–9:45   Nassar, then Gaber
 
-Before we recommend a change, we need to know we can trust the numbers. Adam kept each operation as its own record. One housing can visit multiple stations. Counting all 2,240 visits as housings would greatly overstate production.
+**Nassar, 6:45–8:15** · Was machining slow on one unlucky day? Adam kept the 2,240 station visits separate from the housing count. We grouped those visits into five rows, one per station. For example, 373 finished machining, 226 were waiting and one was active. That accounts for all 600 arrivals there.
 
-For the pilot, we built one summary row per station. The query counted finished, waiting and active visits separately. For example, 373 finished machining, 226 were waiting and one was active. That accounts for all 600 arrivals there. We counted downtime separately so we would not multiply a single stop by the number of parts.
+Mahmoud also ran 120 shifts on the original line. Every shift ended with between 222 and 231 housings waiting at machining. DuckDB read our Parquet history, and its five totals matched the SQLite report. That checks the reporting process. It also tells us that the queue keeps forming in the simulation. These baseline runs are separate from the second-shift trials.
 
-Mahmoud also ran 120 simulated shifts with the original process. We saved station summaries in Parquet. DuckDB read that file, and we compared the five station totals to the SQLite calculation. All five matched. Each baseline shift ended with between 222 and 231 housings waiting at machining.
+**Gaber, 8:15–9:45** · In the example shift, moving ten seconds looked good enough. We tried the same 500 future shifts for each option. Ten seconds missed the target 80 times. Fifteen reached it every time. That is why we want to test 15 seconds first.
 
-The checks answer different questions. Matching totals tells us the reports agree. Repeated queues tell us the bottleneck persists in this model. We still need the physical trial.
+The first 250 are clear. We still owe 350. We need a staffed second shift, enough blanks and a verified gauge. Mohamed will time the ticket check and staging at preparation. We will check the queue there as well as at machining. If preparation needs more time than it has, we need to adjust the plan. Lyon will verify quality before the second pickup.
 
-Hand back to Gaber for the customer decision.
-
-**Evidence**
-
-source/pilot/station_report.sql, station_report.py, reporting_history.py and evidence/part-6/station-history.parquet. The pilot has 600 + 600 + 373 + 373 + 294 = 2,240 station visits. History covers 120 original-process shifts, separate from the 500 capacity trials per option.
-
-## Screen 10 · 8:25–9:45   Gaber. Leave 15 seconds for the audience to respond.
-
-You asked for 600 housings in one shift. We missed that commitment. There are 250 verified housings we can release now. The remaining 350 are a production plan. We have checked that the proposed lists have 600 distinct IDs, so no housing appears twice. A planned ID is not a finished product.
-
-We need a second staffed shift, a verified gauge and enough new blanks. First, Mohamed must confirm that 15 seconds of work can actually move without creating another queue. Quality must clear every housing before it goes on the second truck. If the trial falls short, we revise the pickup time with you.
-
-Would you take the first 250 now and let us confirm the second pickup after that trial?
-
-Pause for the vote. Invite questions. If asked for detail, use the saved evidence for the relevant module. The slides contain the complete demonstration if the application is unavailable.
+Would you approve that trial? Leave the results visible for questions. Stop at minute ten.
 
 **Evidence**
 
-The 250th Housing, validateIDs() and verifyPlan(). The proposal combines 250 cleared IDs with 350 distinct simulated IDs under the 15-second scenario. The model does not count any remaining held stock toward the second pickup.
+Use the Evidence view on screen 8 for all 2,000 trial results grouped by setup time. Screen 9 compares station reports. The full demo includes the proposed pickup lists and the duplicate-ID check. If the browser fails, use the nine-page PDF.
+
+## Questions · 10:00–15:00
+
+Gaber handles the customer decision and Nassar covers the technical checks. Use the shared [evidence files](../presentation/fair/README.md) for detailed questions.

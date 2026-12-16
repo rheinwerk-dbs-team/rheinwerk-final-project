@@ -328,13 +328,70 @@ header{padding:2.1vh 0}#counter{font-size:.87em;letter-spacing:.13em;color:var(-
  .delivery strong{font-size:1.4em}
 }
 @media(min-width:851px) and (max-height:605px){body{font-size:min(1.46vw,2.52vh)}}
+
+#evidence{padding:.49em .86em;color:var(--paper);font-size:.92em;border:1px solid #6b828f;background:#132b38;margin-right:.55em}
+#evidence[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#console:has(.proofSheet) header{position:sticky;top:0;z-index:5;background:var(--night)}
+.proofSheet{max-width:62em;min-width:0;width:100%;margin:auto}
+#space:has(.proofSheet){display:block;min-width:0}
+.proofSheet h1{font-size:2.55em;margin:.4em 0}
+.proofSheet .lede,.proofSheet p{max-width:none;line-height:1.4;margin:.8em 0;font-size:1.13em}
+.proofSheet pre{background:#07141d;color:var(--mint);padding:1em;font:.88em/1.48 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.proofSheet th{color:var(--ash);text-transform:none;font-size:.84em}
+.proofSheet td{font-variant-numeric:tabular-nums}
+.proofSheet table{margin:1em 0}
+.s3 .reading small{font-size:.76em;white-space:nowrap}
+.s3 .reading{grid-template-columns:14% 30% 56%}
+.s5 .ticket .rule{font-size:1.02em;padding:.57em 0}
+.s5 .afterSwap{margin-top:1.2em}
+.s6 .opening{margin-top:.75em}
+.s8 .raceHead span:last-child{white-space:nowrap}
+.s9 .note{font-size:1.08em!important}
+.s9 .wins{margin:1.25em 0}
+.wins .row{align-items:baseline}
+.wins b{font:700 1.65em var(--display)}
+.wins>div+div{margin-top:1em}
+.winBar{background:#d5d9d4;height:.8em;margin-top:.3em}
+.winBar i{display:block;background:#be5622;height:100%}
+.wins>div:last-child .winBar i{background:var(--darkgreen)}
+.wins>div:last-child b{color:var(--darkgreen)}
+@media(prefers-reduced-motion:no-preference){
+ .scene.entering.s5 .swap .rule:nth-child(2){animation-delay:1s}
+ .scene.entering.s5 .swap .rule:nth-child(3){animation-delay:2s}
+ .scene.entering.s5 .swap .rule:nth-child(4){animation-delay:3s}
+ .scene.entering.s5 .swap .rule:nth-child(5){animation-delay:4s}
+ .scene.entering.s5 .afterSwap,.scene.entering.s5 .stub{animation-delay:4.45s}
+ .winBar i{animation:drawAcross .78s .15s ease-out backwards}
+ .wins>div:last-child i{animation-delay:.75s}
+}
+@media(max-width:850px){
+ #evidence{font-size:.88em;margin:0}
+ .proofSheet h1{font-size:2.12em}
+ .proofSheet table{font-size:.9em}
+ .s5 .ticket .rule{font-size:.98em}
+}
+@media(max-width:600px){
+ .proofSheet table{font-size:.8em}
+ .proofSheet th{letter-spacing:0;font-size:.94em}
+ .proofSheet td:first-child{overflow-wrap:anywhere}
+ .proofSheet pre{font-size:.77em}
+ .s8 .raceHead span:last-child{white-space:normal}
+ .s3 .reading small{font-size:.78em}
+ .s5 .lede{font-size:1.05em}
+ .s5 .afterSwap{font-size:1.1em}
+ .s5 .ticket .rule{font-size:.94em}
+}
+@media(max-width:380px){header #counter{font-size:.7em}#evidence{font-size:.75em}.brand{font-size:1.24em}.s5 .swap .rule{font-size:.85em}}
+
+#space:has(.s8){padding-block:1.75vh}
+@media(max-width:600px){#space:has(.s6){padding-block:.65em}.raceHead span:last-child{white-space:normal}}
 </style></head>
 <body><main id="console">
 <header><div class="brand"><svg viewBox="0 0 64 34" aria-hidden="true"><path fill="currentColor" d="M0 33 16 1h12L12 33zm18 0L34 1h12L30 33zm18 0L52 1h12L48 33z"/></svg>RHEINWERK</div>
 <div class="type mode"><b></b> SIMULATED SHIFT</div>
 <div class="grow"></div>
 
-<div class="type" id="counter"></div></header>
+<button id="evidence" type="button" aria-pressed="false" aria-controls="space">Evidence</button><div class="type" id="counter"></div></header>
 <div id="space" role="region" aria-label="Presentation" aria-live="polite"></div>
 <footer><span id="module"></span><span id="tool"></span></footer>
 </main><script>
@@ -726,7 +783,7 @@ function mountFactory(chosen){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function draw(now){
    if(!el.isConnected)return;
-   const t=reduce?4000:Math.min(4000,Math.max(0,now-start));
+   const t=reduce?4000:Math.min(4000,Math.max(0,(now-start)/1.7));
    const x=steps(t,120,930),b=steps(t,1300,2250),out=steps(t,2420,3200),feed=steps(t,3050,3930);
    place(badge,755-496*x,15+23*Math.sin(Math.PI*x));
    place(partB,259+b*119+feed*260,197);place(partA,638+out*264,197);
@@ -743,6 +800,83 @@ function mountFactory(chosen){
  playSetup(0)
 }
 
+// The evidence view replaces the slide in place. All queries run against the embedded pilot.
+let showingEvidence=false;
+function setEvidence(open){
+ showingEvidence=open;
+ $('evidence').setAttribute('aria-pressed',String(open));
+ $('evidence').textContent=open?'Back to pitch':'Evidence';
+}
+function toggleEvidence(){
+ if(showingEvidence){go(page);return}
+ cancelAnimationFrame(frame);clearTimeout(loop);
+ setEvidence(true);
+ $('space').innerHTML='<article class="proofSheet">'+label()+proofFor(page)+'</article>';
+ window.scrollTo(0,0);
+}
+function proofFor(i){
+ const sql=q=>'<pre>'+esc(q)+'</pre>';
+ const proof=(heading,text,detail)=>'<h1>'+heading+'</h1><p class="lede">'+text+'</p>'+detail;
+ const schema=name=>scalar('SELECT sql FROM sqlite_master WHERE name=?',[name]);
+ const result=(q,heads)=>table(heads,ask(q).map(r=>Object.values(r)));
+ const query=(q,heads)=>sql(q)+result(q,heads);
+ switch(i){
+ case 0:{
+  const q=`SELECT COUNT(*) AS released, SUM(packed) AS packed,
+       SUM(original_quality='fail') AS rejected
+FROM release_check WHERE phase='pilot'`;
+  return proof('How many housings did we finish?','Python generated eight CSVs for a 450-minute shift with seed 42. We loaded them into SQLite twice to check that replay added no duplicate rows. The three prototypes are separate.',query(q,['Released','Packed','Rejected'])+'<p>Of 600 released, 293 finished packing, 79 failed inspection and 228 were unfinished.</p>')
+ }
+ case 1:{
+  const q=`SELECT specimen_id, measured_s, original_fit, original_quality, packed
+FROM release_check WHERE exposed=1 ORDER BY measured_s`;
+  return proof('Which inspections did the alert cover?','We joined the fit test and packing operation by housing ID. The last good gauge check was at minute 390. The next check failed at minute 450. Of 52 inspections in that interval, 7 had failed and 1 was still in packing. That left 44 packed housings to hold.',query(q,['ID','Time (s)','Fit (µm)','First result','Packed (1 = yes)'])+sql(schema('release_check')))
+ }
+ case 2:{
+  const q=`SELECT priority, specimen_id, original_fit, margin_um, measured_s
+FROM recheck_priority ORDER BY priority`;
+  return proof('How we ranked all 44 holds','First calculate the smaller gap to 80 or 160 µm. Sort from smallest to largest, then by earlier inspection and finally by ID. The two smallest gaps got the first checks. This rule uses only the original measurements.',sql(schema('recheck_priority'))+result(q,['Rank','ID','Fit (µm)','Gap (µm)','Inspection (s)'])+sql(schema('require_next_recheck')))
+ }
+ case 3:{
+  const q=`SELECT specimen_id, original_fit, new_fit, status
+FROM recheck_priority WHERE new_fit IS NOT NULL ORDER BY priority`;
+  return proof('Which reading changed the decision?','The independent readings are simulated. SQLite keeps both measurements. An exposed housing needs a passing recheck in the inclusive 80–160 µm range and an approval. The other 42 packed housings stay on hold.',query(q,['Housing','First (µm)','Second (µm)','Current status'])+sql(schema('release_check')))
+ }
+ case 4:{
+  const q=`SELECT specimen_id, original_fit, new_fit, status,
+       specimen_id IN (SELECT specimen_id FROM manifest) AS on_list
+FROM release_check WHERE specimen_id IN ('pilot-0326','pilot-0329')`;
+  return proof('What prevented the wrong ID from being added?','The old label says pass. Before each insert, the trigger checks the current release status for that ID. A 165 µm recheck makes 0326 ineligible. SQLite aborts that insert. The app then runs ROLLBACK to undo the earlier removal of 0329.',result(q,['ID','First (µm)','Recheck (µm)','Status','On list (1 = yes)'])+
+  '<p class="good">'+esc(scalar("SELECT event FROM audit WHERE event LIKE 'A bad swap%'"))+'</p>'+sql(schema('release_gate'))+
+  sql("BEGIN;\nDELETE FROM manifest WHERE specimen_id='pilot-0329';\nINSERT INTO manifest VALUES ('pilot-0326');  -- rejected by the trigger\nROLLBACK;  -- the app restores 0329")+
+  '<p>This test protects the electronic pickup list. Physical loading still requires staff to scan each box and match it to that list.</p>')
+ }
+ case 5:{
+  const q=`SELECT station, COUNT(*) AS arrivals, SUM(started_s IS NULL) AS waiting,
+       ROUND(AVG(COALESCE(started_s, 27000) - arrived_s) / 60.0, 2) AS mean_wait_min
+FROM operation GROUP BY station ORDER BY waiting DESC, station`;
+  return proof('Which station had a queue at cutoff?','Every operation records arrival and start times. A missing start means the part arrived but was still waiting at the end of 27,000 seconds. For those parts the wait runs up to the cutoff. We compared every station, including zero queues.',query(q,['Station','Arrivals','Waiting','Mean wait (min)'])+'<p>Of 228 unfinished housings, 226 were waiting, one was machining and one was packing.</p>')
+ }
+ case 6:
+  return proof('Why 5, 10 and 15 seconds?','We averaged '+prep.n+' preparation visits. A blank arrived every 45 seconds. Preparation averaged '+prep.prep.toFixed(2)+' seconds, leaving '+(prep.interval_s-prep.prep).toFixed(2)+' seconds. We chose five-second steps up to 15. We still need to measure the two tasks separately.',
+   table(['Setup moved','Average prep','Model machining','Average time left'],scenarios.map(t=>[t.seconds+' s',(prep.prep+t.seconds).toFixed(2)+' s',(70-t.seconds)+' s',(prep.interval_s-prep.prep-t.seconds).toFixed(2)+' s']))+
+   '<p>The longest preparation took '+prep.longest+' seconds. Adding 15 would take '+(prep.longest+15)+' seconds, so check for a new queue. The model keeps cutting speed and quality limits unchanged.</p>'+sql(prepSQL));
+ case 7:{
+  const q=`SELECT seconds, MAX(CASE WHEN seed=42 THEN packed END) AS example,
+       SUM(packed >= 350) AS successes, SUM(packed < 350) AS misses,
+       COUNT(*) AS trials
+FROM moves GROUP BY seconds ORDER BY seconds`;
+  return proof('Why test 15 seconds first?','The animation replays one simulated second shift. For the decision, Python ran each option on the same 500 seeds, 42–541. That gives 2,000 runs. SQLite counted the shifts with at least 350 accepted and packed housings.',query(q,['Moved (s)','One shift','Reached 350','Missed 350','Runs'])+
+  '<p>Both 10 s and 15 s worked in the example. Only 15 s worked in all 500 trials. This result depends on the model. We assumed one more staffed shift, up to 250 new blanks, a verified gauge, 50 minutes for reviews and 14 minutes of machining downtime.</p>')
+ }
+ case 8:
+  return proof('Did the original bottleneck persist?','We grouped '+visits.toLocaleString('en-US')+' pilot visits into five station rows. They matched the original SQLite records. For the 120 simulated baseline shifts, the five SQLite totals matched the saved DuckDB results from Parquet. These baseline checks are separate from the 500 second-shift trials per option.',
+   table(['Station','Finished','Waiting','Active'],queue.map(r=>[r.station,r.finished,r.waiting,r.active]),1)+
+   '<p>Check the original line against its history.</p>'+query("SELECT COUNT(*) AS shifts, MIN(waiting) AS low, MAX(waiting) AS high\nFROM history WHERE station='machining'",['Shifts','Smallest queue','Largest queue'])+
+   '<p>Only 250 are cleared now. We verified that the 350 planned IDs do not overlap the first pickup. Actual production and inspection still have to happen.</p>'+sql(bundle.rollup))
+ }
+}
+
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let frame,loop,original,alertData,initial,checks,queue,prep,scenarios,stationHistory,visits,held;
 const screens=[
@@ -751,11 +885,10 @@ const screens=[
  ['Recheck priority','Module 3','SQLite MIN() found the smallest gap. ROW_NUMBER() ranked the 44 holds.',priority],
  ['Independent inspection','Modules 2 + 4','SQLite linked both readings by housing ID and checked the fit limits.',recheck],
  ['Dispatch test','Module 4','A SQLite trigger blocked the insert. The app used ROLLBACK to restore the list.',swap],
- ['The bottleneck','Module 3','SQLite GROUP BY compared the queues at all five stations.',bottleneck],
+ ['The bottleneck','Module 3','SQLite grouped visits by station (GROUP BY) and counted missing start times (IS NULL).',bottleneck],
  ['Proposed change','Modules 3 + 6b','SQLite AVG() estimated spare time. Python simulated the change.',proposal],
  ['Second shift','Module 6b','Python simulated 500 shifts per option. SQLite counted how often we reached 350.',race],
- ['Checking the data','Modules 5 + 6a','SQLite grouped station visits. DuckDB checked the Parquet history.',report],
- ['The decision','Modules 4 + 6b','SQLite checked the two pickup lists for duplicate housing IDs.',decision]
+ ['The recommendation','Modules 5, 6a + 6b','SQLite and DuckDB checked the station totals. Python tested 500 shifts per option.',report]
 ];
 const number=i=>String(i).padStart(2,'0');
 const label=()=>'<div class="tag">'+number(page+1)+' &nbsp; / &nbsp; '+screens[page][0]+'</div>';
@@ -775,9 +908,9 @@ function incident(){
  '<div class="row spread"><span class="type">QC-01 &nbsp; / &nbsp; Fit gauge</span><span class="stamp red">Hold</span></div><h2>'+q.n+' inspections in one hour</h2>'+row('Already rejected',q.reject)+row('Still packing',q.n-q.reject-q.packed)+row('Packed and on hold',q.packed)+stub('Minutes 390–450'))
 }
 function priority(){
- const list=checks.map(r=>'<div class="reading"><strong>#'+r.priority+'</strong><b>'+unit(r)+'</b><span>'+r.original_fit+' µm<small>'+r.margin_um+' µm '+(r.nearest_limit===r.lower_limit?'above ':'below ')+r.nearest_limit+'</small></span></div>').join('');
- return split(title('Which two do we <em>recheck first?</em>')+lead('We ranked all 44 by distance to the nearest limit. A small measurement error could change the verdict.')+
- '<p class="note">0326 and 0365 tied. We inspected 0326 earlier, so it went first.</p>',ticketHead('Inspection order','QC-02')+'<h2>Fit limits &nbsp; 80–160 µm</h2>'+list+stub('Smallest gap first'))
+ const list=checks.map(r=>'<div class="reading"><strong>#'+r.priority+'</strong><b>'+unit(r)+'</b><span>'+r.original_fit+' µm<small>'+Math.max(r.original_fit,r.nearest_limit)+' − '+Math.min(r.original_fit,r.nearest_limit)+' = '+r.margin_um+' µm gap'+'</small></span></div>').join('');
+ return split(title('Which two do we <em>recheck first?</em>')+lead('SQLite ranked all 44 by their gap to the nearest limit. We rechecked the two smallest gaps first because a small error could change the result.')+
+ '<p class="note">0326 tied with 0365 at 5 µm. We inspected 0326 earlier.</p>',ticketHead('Inspection order','QC-02')+'<h2>Fit limits &nbsp; 80–160 µm</h2>'+list+stub('Smallest gap first'))
 }
 function recheck(){
  const list=checks.map(r=>'<div class="reading outcome"><b>'+unit(r)+'</b><span>'+r.original_fit+' → '+r.new_fit+' µm</span><strong class="'+(r.status==='eligible'?'green">Pass':'red">Fail')+'</strong></div>').join('');
@@ -786,14 +919,19 @@ function recheck(){
  ticketHead('Independent gauge','QC-02')+'<h2>Original and new readings</h2>'+list+stub('Allowed range 80–160 µm'))
 }
 function swap(){
- return split(title('Could <em>0326</em> still get on the truck?')+lead('Its old label said “pass”. We tried putting it on the pickup list in place of approved housing 0329.')+
- '<p class="afterSwap good">The same 250 IDs stayed on the list.</p>',ticketHead('Dispatch test','SQLite')+
- '<h2>A deliberate swap</h2><div class="swap">'+row('Remove 0329','249 left')+row('Scan 0326','<span class="red">Blocked</span>')+row('Undo the swap','<span class="green">0329 restored</span>')+'</div>'+stub('List verified'))
+ const failed=checks.find(r=>r.status==='failed recheck');
+ return split(title('Why did SQLite block <em>0326?</em>')+lead('We tried replacing 0329 with 0326. SQLite checked the latest result for 0326 before adding it. The failed recheck overruled the old pass label.')+
+ '<p class="afterSwap good">The app restored all '+total()+' original IDs.</p>',
+ ticketHead('Pickup list test','SQLite')+'<h2>0326 had a pass label</h2><div class="swap">'+
+ row('Remove 0329','249 IDs left')+row('Scan 0326','Check latest result')+
+ row('Recheck vs. limit','<span class="red">'+failed.new_fit+' µm &gt; '+failed.upper_limit+' µm</span>')+
+ row('Add 0326?','<span class="red">No · failed recheck</span>')+
+ row('Roll back','<span class="green">0329 restored</span>')+'</div>'+stub('250 approved IDs'))
 }
 function bottleneck(){
  const m=queue.find(r=>r.station==='machining');
- return split(title('Where did the line <em>slow down?</em>')+lead('A blank arrived every 45 seconds. Machining took about 70 seconds per housing, even before downtime.')+
- '<div class="opening">'+stat(m.waiting,'Waiting at machining','good')+'</div>',
+ return split(title('Where did the line <em>slow down?</em>')+lead('We used SQLite to count arrivals with no start time at shift end. Only machining had a queue.')+
+ '<p class="note">Blanks arrived every 45 seconds. Machining took about 70 seconds per housing.</p><div class="opening">'+stat(m.waiting,'Waiting at machining','good')+'</div>',
  ticketHead('End of shift one','Pilot 01')+'<h2>Queues by station</h2>'+table(['Station','Waiting'],queue.map(r=>[r.station[0].toUpperCase()+r.station.slice(1),r.waiting]),1)+stub('350 still due'))
 }
 function proposal(){
@@ -809,8 +947,8 @@ function proposal(){
 function race(){
  const lanes=scenarios.map((r,j)=>'<div id="lane'+j+'" class="lane"><div><strong>'+(r.seconds?r.seconds+' s moved':'No change')+'</strong><span class="type">'+(70-r.seconds)+' s machining</span></div><div class="track"><i id="bar'+j+'"></i></div><div id="val'+j+'" class="num">0</div><div class="freq">'+r.hits+' / '+r.trials+'</div></div>').join('');
  return '<div class="raceView">'+label()+title('Can we deliver the other <em>350?</em>')+
- '<div class="row spread">'+lead('Each second moved frees one second at machining and adds one to preparation.')+'<span id="clock"></span></div>'+
- '<div class="lanes"><div class="raceHead"><span>Setup</span><span>One simulated shift</span><span>Packed</span><span>Hit 350</span></div>'+lanes+'</div>'+
+ '<div class="row spread">'+lead('We tested each change across the same 500 simulated shifts. The bars replay one example.')+'<span id="clock"></span></div>'+
+ '<div class="lanes"><div class="raceHead"><span>Setup</span><span>One simulated shift</span><span>Packed</span><span>Shifts ≥ 350</span></div>'+lanes+'</div>'+
  '<p id="raceNote" class="good"></p></div>'
 }
 function runRace(){
@@ -826,23 +964,19 @@ function runRace(){
    $('lane'+i).classList.toggle('reached',lo>=350)
   });
   $('clock').textContent=Math.floor(seconds/60)+' / 450 min';
-  $('raceNote').textContent=progress===1?'Test 15 seconds first. It reached 350 in all 500 simulations. At 10 seconds, 80 fell short.':'The bars show one shift. The last column counts successes across 500 shifts per option.';
+  $('raceNote').textContent=progress===1?'10 s and 15 s reached 350 here. Only 15 seconds reached it in all 500 trials.':'The bars show one shift. The last column counts successes across 500 shifts per option.';
   if(progress<1)frame=requestAnimationFrame(advance)
  }
  advance(start)
 }
 function report(){
- const h=stationHistory;
- return split(title('Was it just <em>one bad shift?</em>')+lead('Across '+h.n+' simulated shifts on the original line, machining always ended with a queue.')+
- '<div class="opening">'+stat(h.lo+'–'+h.hi,'Housings waiting','good')+'</div>',
- ticketHead('Report check','Verified')+'<h2>Two ways to check the totals</h2>'+row('Pilot station visits',visits.toLocaleString('en-US'))+row('Station summaries',queue.length)+row('Historical shifts',h.n)+'<p class="note">SQLite and DuckDB agreed on all five station totals across the shift history.</p>'+stub('All five matched'))
-}
-function decision(){
- return split(title('Would you accept <em>two pickups?</em>')+lead('We missed the target of 600 in one shift. We can release 250 now and ask for a second shift to finish the order.')+
- '<div class="shipSplit"><span>250 cleared</span><span>350 planned</span></div>',
- ticketHead('Delivery proposal','600 ordered')+'<div class="delivery">'+
- '<div><b class="green">'+total()+'</b><p><strong>Ready now</strong>Quality cleared these housings.</p></div>'+
- '<div><b>350</b><p><strong>Planned for next shift</strong>Test the 15-second change and verify quality before confirming pickup.</p></div></div>'+stub('No duplicate IDs'))
+ const h=stationHistory,ten=scenarios.find(r=>r.seconds===10),best=scenarios.find(r=>r.seconds===15);
+ return split(title('Test <em>15 seconds</em> on the line')+
+ lead('Moving 10 seconds fell short in '+(ten.trials-ten.hits)+' of '+ten.trials+' simulations. Moving 15 seconds met the 350-housing target every time.')+
+ '<p class="note">We can release 250 now. Before promising the other 350, time both tasks and verify quality on the line.</p>',
+ ticketHead('Second shift','Simulation')+'<h2>Shifts reaching 350</h2>'+
+ '<div class="wins">'+[ten,best].map(t=>'<div><div class="row spread"><strong>'+t.seconds+' s moved</strong><b>'+t.hits+' / '+t.trials+'</b></div><div class="winBar"><i style="width:'+(t.hits*100/t.trials)+'%"></i></div></div>').join('')+'</div>'+
+ '<p class="note">On the original line, all '+h.n+' baseline simulations ended with '+h.lo+'–'+h.hi+' waiting at machining.</p>'+stub('Trial recommended'))
 }
 // Replay the demonstration in an isolated database. Each screen reads a verified stage of the same shift.
 function loadPilot(engine){
@@ -865,12 +999,13 @@ function loadPilot(engine){
 function go(i){
  if(i<0||i>=screens.length)return;
  cancelAnimationFrame(frame);clearTimeout(loop);page=i;
+ setEvidence(false);$('evidence').blur();
  const [,module,summary,view]=screens[i];
  $('counter').textContent=number(i+1)+' / '+screens.length;
  $('module').textContent=module;$('tool').textContent=summary;
  $('space').innerHTML='<div class="scene entering s'+(i+1)+'">'+view()+'</div>';
  if(view===proposal){
-  const run=()=>{mountFactory(0);if(!reduced.matches)loop=setTimeout(run,7600)};
+  const run=()=>{mountFactory(0);if(!reduced.matches)loop=setTimeout(run,10300)};
   run()
  }
  if(view===race)runRace();
@@ -882,8 +1017,12 @@ function boot(engine){
  const args=new URLSearchParams(location.search);
  const jump=Number(location.hash.slice(1))||Number(args.get('scene'))||1;
  go(Math.max(0,Math.min(screens.length-1,Math.trunc(jump)-1)));
+ $('evidence').onclick=toggleEvidence;
  document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+  if(e.key.toLowerCase()==='e'||(e.key==='Escape'&&showingEvidence)){toggleEvidence();e.preventDefault();return}
+  if(e.target.closest('button')&&['Enter',' '].includes(e.key))return;
+  if(showingEvidence)return;
   if(['ArrowRight','ArrowDown','PageDown','Enter',' '].includes(e.key))go(page+1);
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key))go(page-1);
   else if(e.key==='Home')go(0);
@@ -894,10 +1033,10 @@ function boot(engine){
   e.preventDefault()
  });
  let origin;
- document.addEventListener('pointerdown',e=>{origin=e.isPrimary&&e.button===0?[e.clientX,e.clientY]:null});
+ document.addEventListener('pointerdown',e=>{origin=!showingEvidence&&!e.target.closest('button')&&e.isPrimary&&e.button===0?[e.clientX,e.clientY]:null});
  document.addEventListener('pointercancel',()=>origin=null);
  document.addEventListener('pointerup',e=>{
-  if(!origin||!e.isPrimary||e.button!==0)return;
+  if(!origin||!e.isPrimary||e.button!==0||showingEvidence||e.target.closest('button'))return;
   const dx=e.clientX-origin[0],dy=e.clientY-origin[1];origin=null;
   if(Math.abs(dy)>18||window.getSelection()?.toString())return;
   go(page+(Math.abs(dx)>45?(dx<0?1:-1):e.clientX<innerWidth*.22?-1:1))
