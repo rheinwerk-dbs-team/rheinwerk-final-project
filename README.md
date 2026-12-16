@@ -10,6 +10,18 @@ HSBI Databases final project. The factory, specifications, and records are ficti
 
 Extract the ZIP and open the HTML file in a browser. Use the arrow keys to advance and F for full screen. The nine-screen pitch shows how we cleared 250 housings and why we would test moving 15 seconds of setup work to deliver the remaining 350. Choose Evidence at the top of any screen for the supporting records. The table below refers to the [original 14-slide module outline](docs/MODULE-OUTLINE.md).
 
+## Reproduce the integrated project
+
+Start with the [walkthrough and six presenter guides](docs/review/README.md), [data dictionary](docs/review/data.md) or [setup and regression checklist](docs/review/verification.md). For the integrated scenario, use `presentation/fair/source/`. The baseline below has the original pilot data and quality views. The pitch adds the dispatch and planning records.
+
+Open the extracted pitch, press **D** and download the completed SQLite snapshot. From the repository root, run the checker with Python 3.14 and the path to the downloaded file.
+
+```sh
+python docs/review/verify.py "/path/to/RheinWerk-pilot.sqlite"
+```
+
+The checker reads the export without modifying it. Add `--rebuild` with [DuckDB installed](presentation/fair/source/pilot/requirements-part-6.txt) to regenerate all 120 baseline shifts and 2,000 second-shift trials.
+
 ## Team
 
 | Presenter | Part and module | Slides | Focus |
@@ -43,8 +55,9 @@ The baseline produced 293 accepted parts out of 600 and 226 still waiting at mac
 - Accepted = passes all required tests and finishes packing by the cutoff.
 - Limits are inclusive: width 49,900–50,100 µm, fit clearance 80–160 µm (revision housing-A).
 - Prototype specimens are kept out of production counts.
-- Keep seed 42, shift length, release schedule and limits fixed for the baseline and both trials. Change one setting per trial.
-- Never commit `*.db` files. Rebuild them from the scripts.
+- Keep seed 42, shift length, release schedule and limits fixed for the baseline and the two original first-shift trials. Change one setting per trial.
+- For the integrated second-shift comparison, keep the handoff fixed and reuse each future seed across all four setup transfers. Keep the quality limits fixed.
+- Keep generated databases and downloaded SQLite snapshots out of Git. Recreate them from the scripts or pitch.
 
 ## How to contribute
 
@@ -58,5 +71,5 @@ The baseline produced 293 accepted parts out of 600 and 226 still waiting at mac
 
 - Part 1: baseline generated, loaded and verified on Python 3.14.6.
 - Part 2: the [Module 2 files](evidence/part-2) include the complete CSV results and links to the inputs, ER diagram, and [demo guide](docs/MODULE-02-TRACEABILITY.md).
-- Parts 3–7: the [presenter guides](docs/PROJECT-HUB.md#module-3) identify what to show and which evidence to save as the team shares its work.
-- Trials (faster machining, fixture change): not run yet.
+- The [integrated review](docs/review/README.md) covers all seven module topics, including dispatch rollback, reporting consistency, historical analytics and capacity trials.
+- The [original module outline](docs/MODULE-OUTLINE.md) describes separate first-shift proposals. The current [second-shift simulations](presentation/fair/evidence/capacity.csv) support a timed trial of a 15-second setup transfer. The physical time study and gauge validation remain open.
