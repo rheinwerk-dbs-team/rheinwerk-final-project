@@ -62,6 +62,10 @@ Check: 293 + 79 + 228 = 600.
 
 ## Module 3
 
+[Module 3 demo, tests and index benchmark](../evidence/part-3/README.md) · [Slides 5–6](../presentation/part-3/Part3-deck.pdf)
+
+These slides follow the [original module outline](MODULE-OUTLINE.md). In the [nine-screen pitch](PRESENTATION-PLAYBOOK.md), Nassar presents the queue on screen 6 and Mohamed’s setup proposal on screen 7.
+
 **Mohamed · Slides 5–6.** Start with Lyon's example of a part waiting at machining, then use the station report to show all 226 queued parts. For the index demo, use the same station query and data in SQLite with and without the candidate index. Save both query plans, measured timings, and a check that the results match. [Baseline station report](../evidence/part-1/report-pilot-01.txt)
 
 ## Module 4
