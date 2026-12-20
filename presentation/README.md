@@ -1,10 +1,12 @@
 # The 250th Housing
 
+**[Open the interactive presentation](https://rheinwerk-dbs-team.github.io/rheinwerk-final-project/)** · Runs in your browser with no download.
+
 **Use the nine-screen interactive presentation for the final project.** The earlier PowerPoint and individual module decks are supporting materials.
 
-[Interactive HTML](fair/The%20250th%20Housing.html) · [Offline ZIP](fair/RheinWerk-Pitch.zip) · [PDF preview](fair/The%20250th%20Housing.pdf)
+[HTML source](fair/The%20250th%20Housing.html) · [Offline ZIP](fair/RheinWerk-Pitch.zip) · [PDF preview](fair/The%20250th%20Housing.pdf)
 
-On GitHub, download the ZIP and extract it. Open **The 250th Housing.html** in a browser. The presentation runs offline. The PDF is a static backup.
+For offline use, download the ZIP and extract it. Open **The 250th Housing.html** in a browser. The presentation runs offline. The PDF is a static backup.
 
 | Screen | Presenter | What to show |
 | --- | --- | --- |

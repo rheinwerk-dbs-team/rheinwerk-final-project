@@ -1,12 +1,14 @@
 # RheinWerk Components — The 250th Housing
 
+**[Open the interactive presentation](https://rheinwerk-dbs-team.github.io/rheinwerk-final-project/)** · Runs in your browser with no download.
+
 HSBI Databases · Final project · Simulated production and quality records
 
 A customer needs 250 aluminium housings immediately and 350 more from the same line. The pilot packed 293, but a failed gauge check left just 249 cleared. An independent measurement cleared the 250th. The next decision is whether to move 15 seconds of setup work to preparation during a second staffed shift.
 
 ## [Final presentation — The 250th Housing](presentation/README.md)
 
-[Interactive HTML](presentation/fair/The%20250th%20Housing.html) · [Offline ZIP](presentation/fair/RheinWerk-Pitch.zip) · [PDF backup](presentation/fair/The%20250th%20Housing.pdf) · [Story](docs/STORYLINE.md) · [Presenter playbook](docs/PRESENTATION-PLAYBOOK.md)
+[HTML source](presentation/fair/The%20250th%20Housing.html) · [Offline ZIP](presentation/fair/RheinWerk-Pitch.zip) · [PDF backup](presentation/fair/The%20250th%20Housing.pdf) · [Story](docs/STORYLINE.md) · [Presenter playbook](docs/PRESENTATION-PLAYBOOK.md)
 
 ## Modules
 

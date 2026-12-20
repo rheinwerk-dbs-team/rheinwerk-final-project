@@ -1,8 +1,10 @@
 # The 250th Housing
 
+**[Open the interactive presentation](https://rheinwerk-dbs-team.github.io/rheinwerk-final-project/)** · Runs in your browser with no download.
+
 [Download the website ZIP](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/raw/refs/heads/main/presentation/fair/RheinWerk-Pitch.zip) · [PDF backup](The%20250th%20Housing.pdf) · [Earlier ten-slide PowerPoint](The%20250th%20Housing.pptx) · [Story](../../docs/STORYLINE.md) · [Presenter script](../../docs/PRESENTATION-PLAYBOOK.md)
 
-Extract the ZIP, then double-click the HTML file. The [standalone HTML](The%20250th%20Housing.html) also works after download. Use an arrow key to change screens, F for full screen, R to replay and Home to restart. Choose **Database** or press D to trace a housing, browse the SQLite tables and views, or save a snapshot for offline inspection. Try 0326, 0329 and 0600. The database shows the simulation after both rechecks. Use **Evidence** or E to see the query and records for the current screen. Press Escape or Back to pitch to return. The nine-screen presentation runs locally in a browser. All data and events are simulated.
+For offline use, extract the ZIP, then double-click the HTML file. The [standalone HTML](The%20250th%20Housing.html) also works after download. Use an arrow key to change screens, F for full screen, R to replay and Home to restart. Choose **Database** or press D to trace a housing, browse the SQLite tables and views, or save a snapshot for offline inspection. Try 0326, 0329 and 0600. The database shows the simulation after both rechecks. Use **Evidence** or E to see the query and records for the current screen. Press Escape or Back to pitch to return. The nine-screen presentation runs locally in a browser. All data and events are simulated.
 
 ## Evidence for questions
 
