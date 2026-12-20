@@ -1,0 +1,56 @@
+[
+  {
+    "scenario": "baseline",
+    "seed": 42,
+    "cycle_s": [
+      62,
+      78
+    ],
+    "stops_s": [
+      [
+        7200,
+        7560
+      ],
+      [
+        14400,
+        14880
+      ]
+    ]
+  },
+  {
+    "scenario": "faster-machining",
+    "seed": 42,
+    "cycle_s": [
+      37,
+      53
+    ],
+    "stops_s": [
+      [
+        7200,
+        7560
+      ],
+      [
+        14400,
+        14880
+      ]
+    ]
+  },
+  {
+    "scenario": "shorter-stops",
+    "seed": 42,
+    "cycle_s": [
+      62,
+      78
+    ],
+    "stops_s": [
+      [
+        7200,
+        7380
+      ],
+      [
+        14400,
+        14640
+      ]
+    ]
+  }
+]

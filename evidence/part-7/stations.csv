@@ -1,0 +1,16 @@
+scenario,shift_id,station,finished,waiting,active,wait_s,arrivals,downtime_s
+baseline,pilot-01,assembly,373,0,0,0,373,0
+baseline,pilot-01,inspection,373,0,0,0,373,0
+baseline,pilot-01,machining,373,226,1,3045114,600,840
+baseline,pilot-01,packing,293,0,1,0,294,0
+baseline,pilot-01,preparation,600,0,0,0,600,0
+faster-machining,pilot-01,assembly,576,0,1,25,577,0
+faster-machining,pilot-01,inspection,576,0,0,0,576,0
+faster-machining,pilot-01,machining,577,22,1,340523,600,840
+faster-machining,pilot-01,packing,459,0,0,0,459,0
+faster-machining,pilot-01,preparation,600,0,0,0,600,0
+shorter-stops,pilot-01,assembly,379,0,0,0,379,0
+shorter-stops,pilot-01,inspection,378,0,1,0,379,0
+shorter-stops,pilot-01,machining,379,220,1,2953553,600,420
+shorter-stops,pilot-01,packing,298,0,0,0,298,0
+shorter-stops,pilot-01,preparation,600,0,0,0,600,0

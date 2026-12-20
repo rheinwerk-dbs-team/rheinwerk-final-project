@@ -1,0 +1,6 @@
+Station      Finished  Waiting  Active  Avg wait (min)  Downtime (min)
+preparation       600        0       0            0.00            0.00
+machining         373      226       1           84.59           14.00
+assembly          373        0       0            0.00            0.00
+inspection        373        0       0            0.00            0.00
+packing           293        0       1            0.00            0.00

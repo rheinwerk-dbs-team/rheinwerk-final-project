@@ -1,0 +1,29 @@
+PASS  Module01 [[600, 293, 79, 228]]
+PASS  Module02 [['fail', 0, 7], ['pass', 0, 1], ['pass', 1, 44]]
+PASS  Module03 [[1, 'pilot-0329', 81, 1, 23956], [2, 'pilot-0326', 155, 5, 23737], [3, 'pilot-0365', 155, 5, 26443]]
+PASS  Module04 [[250, 250, 0]]
+PASS  Module05 [['assembly', 373, 373, 0, 0, 0.0], ['inspection', 373, 373, 0, 0, 0.0], ['machining', 600, 373, 226, 1, 84.59], ['packing', 294, 293, 0, 1, 0.0], ['preparation', 600, 600, 0, 0, 0.0]]
+PASS  Module06a [[120, 222, 231]]
+PASS  Module06b [[0, 314, 0, 500], [5, 337, 2, 500], [10, 364, 420, 500], [15, 396, 500, 500]]
+Generated 600 synthetic parts using seed 42 in <temporary pilot>
+Loaded pilot into <temporary database>
+Identical import verified. No rows added.
+PASS  specimen_results.csv 603
+PASS  test_results.csv 1206
+PASS  station_history.csv 2240
+PASS  Baseline and two single-shift alternatives
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 2.784s
+
+OK
+PASS  Rejected batch rolled back. Simulated action history: [(None, 'proposed'), ('proposed', 'testing'), ('testing', 'proposed')]
+PASS  Cleared 250 accepted. Wider incident and incomplete pickup blocked.
+PASS  Parameterized key lookups agree with the JSON file
+PASS  Reader saw committed settings. Second writer succeeded after rollback.
+PASS  Eight seed-42 inputs, replay and five station rows match. 293 + 79 + 228 = 600.
+PASS  52 exposed, 44 ranked, 42 held. All 250 IDs match after rollback.
+NOTE  Expanding the window to minute 360 would invalidate 20 listed IDs.
+PASS  120 historical shifts, five matching totals, machining queues of 222–231.
+PASS  0 / 2 / 420 / 500 successes. 350 valid planned IDs, no overlap or exposed stock.
+PASS  Rebuilt history, all 2,000 scenarios and the four example timelines match.

@@ -29,14 +29,19 @@ REVISION = "housing-A"
 REQUIREMENTS = {"width": ("um", 49900, 50100), "fit": ("um", 80, 160)}
 
 
-def shift_rows(seed):
+MACHINING_CYCLE_S = (62, 78)
+MACHINING_STOPS = ((7200, 7560), (14400, 14880))
+
+
+def shift_rows(seed, *, machining_seconds_saved=0, stops=MACHINING_STOPS):
+    if not 0 <= machining_seconds_saved < MACHINING_CYCLE_S[0]:
+        raise ValueError("Machining must take at least one second")
     # A fixed seed makes the pilot repeatable. A separate seed for fit keeps its
     # measurements independent of the draws used for durations and width.
     rng = random.Random(seed)
     fit_rng = random.Random(f"{seed}:fit")
     cutoff = 450 * 60
     shift_id = "pilot-01"
-    stops = [(7200, 7560), (14400, 14880)]
     rows = {name: [] for name in QUALITY_COLUMNS}
     rows["product_revision"].append((REVISION, "Aluminium housing"))
     rows["test_spec"] = [(REVISION, code, *limits) for code, limits in REQUIREMENTS.items()]
@@ -57,7 +62,8 @@ def shift_rows(seed):
         rows["part"].append((part_id, shift_id, released))
         specimen_id = f"pilot-{part_id:04d}"
         rows["specimen"].append((specimen_id, REVISION, "pilot", part_id))
-        durations = (rng.randint(23, 31), rng.randint(62, 78), rng.randint(30, 40),
+        durations = (rng.randint(23, 31), rng.randint(*MACHINING_CYCLE_S) - machining_seconds_saved,
+                     rng.randint(30, 40),
                      rng.randint(20, 28), rng.randint(16, 24))
         width = 50000 + round(rng.gauss(0, 65))
         measurements = {"width": width, "fit": 120 + round(fit_rng.gauss(0, 22))}
@@ -96,8 +102,8 @@ def shift_rows(seed):
     return rows
 
 
-def generate(directory, seed):
-    rows = shift_rows(seed)
+def generate(directory, seed, *, machining_seconds_saved=0, stops=MACHINING_STOPS):
+    rows = shift_rows(seed, machining_seconds_saved=machining_seconds_saved, stops=stops)
     directory.mkdir(parents=True, exist_ok=True)
     paths = {name: directory / f"{name}.csv" for name in QUALITY_COLUMNS}
     if any(path.exists() for path in paths.values()) or (directory / "inspection.csv").exists():
@@ -197,6 +203,31 @@ def validate_quality(conn):
                          "and pilot measurements within the shift after inspection finishes.")
 
 
+def production_counts(conn, shift_id, cutoff):
+    # Both subqueries expose one quality outcome per part at the shift cutoff.
+    if has_quality_records(conn):
+        quality_sql = """
+            SELECT part_id, outcome FROM specimen_outcome WHERE phase = 'pilot'
+        """
+        quality_params = ()
+    else:
+        quality_sql = """
+            SELECT part_id, result AS outcome FROM inspection WHERE measured_s <= ?
+        """
+        quality_params = (cutoff,)
+    return conn.execute(f"""
+        SELECT COUNT(*), COUNT(packing.finished_s),
+               COUNT(CASE WHEN q.outcome = 'fail' THEN 1 END),
+               COUNT(CASE WHEN q.outcome = 'pass' AND packing.finished_s IS NOT NULL THEN 1 END),
+               COUNT(CASE WHEN q.outcome IN ('pass', 'fail') THEN 1 END)
+        FROM part p
+        LEFT JOIN ({quality_sql}) q ON p.part_id = q.part_id
+        LEFT JOIN operation packing ON p.part_id = packing.part_id
+            AND packing.station = 'packing' AND packing.finished_s <= ?
+        WHERE p.shift_id = ? AND p.released_s < ?
+    """, (*quality_params, cutoff, shift_id, cutoff)).fetchone()
+
+
 def report(database):
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
         shift = conn.execute("SELECT shift_id, duration_s, target, seed FROM shift").fetchone()
@@ -204,28 +235,7 @@ def report(database):
             raise ValueError("Load a pilot shift first")
         shift_id, cutoff, target, seed = shift
         # Both subqueries expose one quality outcome per part at the shift cutoff.
-        if has_quality_records(conn):
-            quality_sql = """
-                SELECT part_id, outcome FROM specimen_outcome WHERE phase = 'pilot'
-            """
-            quality_params = ()
-        else:
-            quality_sql = """
-                SELECT part_id, result AS outcome FROM inspection WHERE measured_s <= ?
-            """
-            quality_params = (cutoff,)
-        # Count every released part. Acceptance requires a pass and a packing
-        # finish at or before cutoff.
-        released, completed, failed, accepted = conn.execute(f"""
-            SELECT COUNT(*), COUNT(packing.finished_s),
-                   COUNT(CASE WHEN q.outcome = 'fail' THEN 1 END),
-                   COUNT(CASE WHEN q.outcome = 'pass' AND packing.finished_s IS NOT NULL THEN 1 END)
-            FROM part p
-            LEFT JOIN ({quality_sql}) q ON p.part_id = q.part_id
-            LEFT JOIN operation packing ON p.part_id = packing.part_id
-                AND packing.station = 'packing' AND packing.finished_s <= ?
-            WHERE p.shift_id = ? AND p.released_s < ?
-        """, (*quality_params, cutoff, shift_id, cutoff)).fetchone()
+        released, completed, failed, accepted, _ = production_counts(conn, shift_id, cutoff)
         # For a part still in the queue, count the time it had waited by cutoff.
         stations = conn.execute("""
             SELECT station, COUNT(finished_s),

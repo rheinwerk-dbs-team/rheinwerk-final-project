@@ -49,38 +49,30 @@ Check: 293 + 79 + 228 = 600.
 - Limits are inclusive: width 49,900 to 50,100 µm, fit clearance 80 to 160 µm (revision housing-A).
 - Prototype specimens are kept out of the production counts.
 
-## Presenters
+## Technical modules
 
-| Presenter | Part and module | Slides | Focus |
-| --- | --- | --- | --- |
-| Nassar | [Part 1 · Module 1](#run-the-verified-baseline) | 1–2 | Target, pilot generation, the 293 of 600 result |
-| Lyon | [Part 2 · Module 2](MODULE-02-TRACEABILITY.md) | 3–4 | Trace a prototype test, a rejected pilot part, and a part still in the queue |
-| Mohamed | [Part 3 · Module 3](#module-3) | 5–6 | Bottleneck (226 waiting), benchmark and index |
-| Gaber | [Part 4 · Module 4](#module-4) | 7–8 | Integrity demo, replay, action audit |
-| Adam | [Part 5 · Module 5](#module-5) | 9–10 | Normalised records, reporting copy |
-| Mahmoud | [Part 6 · Module 6a](#module-6a)<br>[Part 7 · Module 6b](#module-6b) | 11–14 | Parquet and DuckDB, storage choice, trial comparison and decision |
+The [portfolio index](../README.md#modules) links to the technical tasks. The [nine-screen playbook](PRESENTATION-PLAYBOOK.md) maps two speakers to the current pitch.
 
 ## Module 3
 
-**Mohamed · Slides 5–6.** Start with Lyon's example of a part waiting at machining, then use the station report to show all 226 queued parts. For the index demo, use the same station query and data in SQLite with and without the candidate index. Save both query plans, measured timings, and a check that the results match. [Baseline station report](../evidence/part-1/report-pilot-01.txt)
+[Ranking and bottleneck](../Module03/README.md) · 226 waiting at machining, 84.59 minutes average wait.
 
 ## Module 4
 
-**Gaber · Slides 7–8.** Load the same pilot twice to show that replay adds no rows. Use a disposable database for a rejected batch and check that its earlier writes rolled back. Show how an improvement action's status changes are recorded in its history when the action-tracking demo is ready. [Saved baseline replay](../evidence/part-1/proof/replay.txt)
+[Integrity and dispatch](../Module04/README.md) · The independent check cleared 0329. The failed substitution left the original 250 IDs intact.
 
 ## Module 5
 
-**Adam · Slides 9–10.** Use the [ER diagram](media/module-02-erd.png) to show how the operating data separates parts, station visits, specifications, and readings. Build a reporting copy with one row per shift and station. Compare its results with the live query, then measure query and refresh time. [Production schema](../pilot/schema.sql) · [Quality schema](../pilot/quality.sql)
+[Reporting copy](../Module05/README.md) · 2,240 visits yield five station rows.
 
 ## Module 6a
 
-**Mahmoud · Slides 11–12.** Export the same history used in Module 5 to Parquet. Check that the SQLite and DuckDB versions of the historical query return the same results. Record file sizes and query timings, with export time measured separately. [Module 5 reporting rows](#module-5)
+[History](../Module06a/README.md) · SQLite and DuckDB agree on 120 baseline shifts.
 
 ## Module 6b
 
-**Mahmoud · Slides 13–14.** Use a part lookup to explain SQLite's role in the pilot. Use the Module 6a benchmarks to assess whether a Parquet reporting copy is worth keeping. Compare the faster-machining and shorter-stop trials against seed 42, then report the change to test next and any remaining gap to 600. [Trial plan and decision criteria](STORYLINE.md#test-the-changes-and-reach-a-decision)
+[Storage and trials](../Module06b/README.md) · Shorter stops produced 298 and faster machining produced 459 in the original one-shift trials. The best falls 141 short of 600.
 
-## Still open
+## Remaining work
 
-- The two intervention trials (faster machining, and one fixture change). These are not run yet.
-- The final decision, and the gap to 600 under the best trial.
+The current plan clears 250 now and proposes a staffed second shift for 350. Validate the 15-second setup transfer, preparation queue, staffing, blanks and gauge before promising a pickup.

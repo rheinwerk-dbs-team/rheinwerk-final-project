@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>RheinWerk | Module 3</title>
+<style>
+@page {size: 1280px 720px; margin:0}
+* {box-sizing:border-box}
+body {margin:0;color:#14213d;font:26px Arial,sans-serif;print-color-adjust:exact}
+section {width:1280px;height:720px;padding:58px 82px;background:#fbfbf8;break-after:page}
+header {display:flex;justify-content:space-between;font:bold 20px Arial;letter-spacing:2px;color:#1f6f5c}
+h1 {font-size:58px;margin:32px 0 16px;letter-spacing:-1.6px}
+p {margin:12px 0 26px;line-height:1.35}
+table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th {padding:13px 15px;border-bottom:1px solid #cdd4dc;text-align:right}
+th {font-size:21px;color:#4a5568}
+:first-child:is(td,th) {text-align:left}
+.focus {background:#d9ede5;color:#135441;font-weight:bold}
+footer {margin-top:30px;font-size:23px;color:#37455b;line-height:1.5}
+code {font-size:23px;color:#1f6f5c}
+h2 {font-size:31px;margin:32px 0 10px}
+</style>
+<section>
+<header>RHEINWERK COMPONENTS <span>05 / 14</span></header>
+<h1>The Bottleneck Query</h1>
+<p>At shift end, 226 of the 228 unfinished housings were waiting for machining.</p>
+<table>
+<tr><th>Station<th>Finished<th>Waiting<th>In process<th>Avg. wait (min)<th>Downtime (min)
+<tr><td>Preparation<td>600<td>0<td>0<td>0.00<td>0
+<tr class="focus"><td>Machining<td>373<td>226<td>1<td>84.59<td>14
+<tr><td>Assembly<td>373<td>0<td>0<td>0.00<td>0
+<tr><td>Inspection<td>373<td>0<td>0<td>0.00<td>0
+<tr><td>Packing<td>293<td>0<td>1<td>0.00<td>0
+</table>
+<footer>In shift <b>pilot-01</b>, a housing arrived every 45 seconds. Machining took 62–78 seconds per housing even before the two stops. The queue grew because arrivals outpaced the machine.</footer>
+</section>
+<section>
+<header>RHEINWERK COMPONENTS <span>06 / 14</span></header>
+<h1>Index and Input Checks</h1>
+<p>SQLite returned the same five rows about <b>3× faster</b> with an index on <code>part(shift_id)</code>.</p>
+<table>
+<tr><th>Configuration<th>How SQLite found parts<th>Median time
+<tr><td>Original schema<td>Scanned 72,000 parts<td>4.187 ms
+<tr class="focus"><td>With index<td>Looked up 600 parts for one shift<td>1.387 ms
+</table>
+<footer>Both runs used the same 120 simulated shifts and 270,024 station visits. Each median covers 21 timed reads after three warmups in memory.</footer>
+<h2>How the query handles a shift ID</h2>
+<p>SQLite binds the ID as a value in <code>WHERE p.shift_id = :shift</code>. A blank ID prompts the user to enter one. An unknown ID returns a clear error.</p>
+</section></html>

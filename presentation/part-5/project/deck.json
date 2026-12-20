@@ -1,0 +1,33 @@
+{
+  "v": 5,
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Part 5 · Normalized records and station reporting",
+  "order": [
+    "normalized-records",
+    "station-report"
+  ],
+  "cover": "normalized-records",
+  "sections": {
+    "s1": {
+      "description": "Part 5 · Adam Salman · Database engineer · Slides 9 and 10",
+      "start": "normalized-records"
+    }
+  },
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500..700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+    }
+  },
+  "designSystems": []
+}

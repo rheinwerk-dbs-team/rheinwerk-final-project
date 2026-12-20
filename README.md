@@ -1,62 +1,61 @@
-# RheinWerk Components: Production Line Project (team repo)
+# RheinWerk Components — The 250th Housing
 
-HSBI Databases final project. The factory, specifications, and records are fictional. This repository brings together the team's shared code, evidence, and slides.
+HSBI Databases · Final project · Simulated production and quality records
 
-**The question:** can the existing line deliver 600 accepted aluminium housings per 450-minute shift? If not, which change should the team test first?
+A customer needs 250 aluminium housings immediately and 350 more from the same line. The pilot packed 293, but a failed gauge check left just 249 cleared. An independent measurement cleared the 250th. The next decision is whether to move 15 seconds of setup work to preparation during a second staffed shift.
 
-## The 250th Housing
+[Download the offline pitch](presentation/fair/RheinWerk-Pitch.zip) · [PDF backup](presentation/fair/The%20250th%20Housing.pdf) · [Story](docs/STORYLINE.md) · [Presenter playbook](docs/PRESENTATION-PLAYBOOK.md)
 
-**[Download the offline pitch](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/raw/refs/heads/main/presentation/fair/RheinWerk-Pitch.zip)** · [Preview the PDF](presentation/fair/The%20250th%20Housing.pdf) · [Read the story](docs/STORYLINE.md) · [Presenter playbook](docs/PRESENTATION-PLAYBOOK.md) · [Code and evidence](presentation/fair/README.md)
+## Modules
 
-Extract the ZIP and open the HTML file in a browser. Use the arrow keys to advance and F for full screen. The nine-screen pitch shows how we cleared 250 housings and why we would test moving 15 seconds of setup work to deliver the remaining 350. Choose Evidence at the top of any screen for the supporting records. The table below refers to the [original 14-slide module outline](docs/MODULE-OUTLINE.md).
+| Module | Focus | Owner | Notes and evidence | Reflection |
+| --- | --- | --- | --- | --- |
+| 1 | Synthetic data and SQLite | Mohamed Nassar | [Module 1](Module01/README.md) | [Reflection 1](Reflections/ref1.md) |
+| 2 | Traceability and quality | Lyon | [Module 2](Module02/README.md) | [Reflection 2](Reflections/ref2.md) |
+| 3 | Priority, queues and query plans | Mohamed | [Module 3](Module03/README.md) | [Reflection 3](Reflections/ref3.md) |
+| 4 | Integrity, transactions and action history | Gaber | [Module 4](Module04/README.md) | [Reflection 4](Reflections/ref4.md) |
+| 5 | Normalization and reporting | Adam | [Module 5](Module05/README.md) | [Reflection 5](Reflections/ref5.md) |
+| 6a | DuckDB and Parquet history | Mahmoud | [Module 6a](Module06a/README.md) | [Reflection 6a](Reflections/ref6a.md) |
+| 6b | Storage decisions and recovery trials | Mahmoud | [Module 6b](Module06b/README.md) | [Reflection 6b](Reflections/ref6b.md) |
 
-## Team
+Each learning goal links to a task and its evidence. The reflections summarize project findings. Individual portfolios should describe each person’s own work and learning.
 
-| Presenter | Part and module | Slides | Focus |
-| --- | --- | --- | --- |
-| [Mohamed Nassar](https://github.com/nassarrrrr) | [Part 1 · Module 1](docs/PROJECT-HUB.md#run-the-verified-baseline) | [1–2 and backup](presentation/part-1/Part1-deck.pdf) | Presents the pilot results. Added the Module 1 overview and generator slides and rebuilt the [presentation in PR #1](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/pull/1). |
-| Lyon | [Part 2 · Module 2](docs/MODULE-02-TRACEABILITY.md) | 3–4 | Trace a prototype test, a rejected pilot part, and a part still in the queue |
-| Mohamed | [Part 3 · Module 3](docs/PROJECT-HUB.md#module-3) | 5–6 | Bottleneck (226 waiting), benchmark and index |
-| Gaber | [Part 4 · Module 4](docs/PROJECT-HUB.md#module-4) | 7–8 | Integrity demo, replay, action audit |
-| Adam | [Part 5 · Module 5](docs/PROJECT-HUB.md#module-5) | 9–10 | Normalised records, reporting copy |
-| Mahmoud | [Part 6 · Module 6a](docs/PROJECT-HUB.md#module-6a)<br>[Part 7 · Module 6b](docs/PROJECT-HUB.md#module-6b) | 11–14 | Parquet and DuckDB, storage choice, trial comparison and decision |
+## Setup
 
-## Run the baseline (Python 3.14, standard library only)
+For the offline demo, extract the pitch ZIP and open the HTML file. Press **D** for Database and choose **Download .sqlite**. This snapshot includes the quality incident, the rechecks, the manifest and the simulated trials. Press **E** on a pitch screen to inspect evidence. Press **Esc** to return.
 
-    python pilot/pilot.py generate my-pilot --seed 42
-    python pilot/pilot.py load my-pilot my-pilot/pilot.db
-    python pilot/pilot.py report my-pilot/pilot.db
-    python pilot/pilot.py trace my-pilot/pilot.db pilot-0001
+For the code, use Python 3.14 from the repository root. Replace `python` with `py -3.14` if needed on Windows. The baseline uses the standard library. Choose a new directory if `my-pilot` already exists.
 
-The baseline produced 293 accepted parts out of 600 and 226 still waiting at machining. [Expected output](docs/expected-report-pilot-01.txt) · [Teammate's Python 3.14.6 run](docs/run-report-py314.txt).
+```powershell
+python pilot/pilot.py generate my-pilot --seed 42
+python pilot/pilot.py load my-pilot my-pilot/pilot.db
+python pilot/pilot.py report my-pilot/pilot.db
+python pilot/pilot.py trace my-pilot/pilot.db pilot-0600
+```
 
-## Part 1 work
+## Verification
 
-- [Project hub and baseline definitions](docs/PROJECT-HUB.md)
-- [Input CSVs and executed reports](evidence/part-1)
-- [Replay and reproducibility checks](evidence/part-1/proof)
-- [Screenshots](evidence/part-1/screenshots)
-- [Presentation PDF and slide source](presentation/part-1)
+Point `$snapshot` at the downloaded database. The baseline file above contains only production and quality records. The full verification needs the pitch export.
 
-## Shared rules
+```powershell
+$snapshot = Join-Path $HOME 'Downloads/RheinWerk-pilot.sqlite'
+python verify.py "$snapshot"
+python -m pip install -r pilot/requirements-part-6.txt
+python verify.py "$snapshot" --rebuild
+```
 
-- Accepted = passes all required tests and finishes packing by the cutoff.
-- Limits are inclusive: width 49,900–50,100 µm, fit clearance 80–160 µm (revision housing-A).
-- Prototype specimens are kept out of production counts.
-- Keep seed 42, shift length, release schedule and limits fixed for the baseline and both trials. Change one setting per trial.
-- Never commit `*.db` files. Rebuild them from the scripts.
+[Recorded results](docs/module-checks.txt) · [Verification guide](docs/review/verification.md) · [Architecture](docs/review/README.md) · [Data dictionary](docs/review/data.md) · [ER diagram](docs/media/module-02-erd.png)
 
-## How to contribute
+The quick run checks seven SQL results, all three trace exports, single-shift experiments, dispatch and reporting tests. The rebuild adds the 120-shift history and 2,000 recovery scenarios. Both use temporary databases. The exported snapshot is opened read-only.
 
-1. Accept the invitation and clone the repo.
-2. Create a branch for your part: `git checkout -b part-2-traces`.
-3. Make small commits with clear messages.
-4. Open a pull request into `main` and ask one teammate to review it.
-5. Keep your slides and evidence in your part's folder, for example `part-2/`.
+## Project decisions
 
-## Status
+Python generates the CSV records. SQLite stores operational events and enforces scan eligibility. The offline HTML, CSS and JavaScript use SQL.js for local queries. DuckDB checks Parquet history during the build. [Implementation and dependencies](presentation/fair/README.md) · [Benchmark evidence](docs/evidence.md)
 
-- Part 1: baseline generated, loaded and verified on Python 3.14.6.
-- Part 2: the [Module 2 files](evidence/part-2) include the complete CSV results and links to the inputs, ER diagram, and [demo guide](docs/MODULE-02-TRACEABILITY.md).
-- Parts 3–7: the [presenter guides](docs/PROJECT-HUB.md#module-3) identify what to show and which evidence to save as the team shares its work.
-- Trials (faster machining, fixture change): not run yet.
+Only the simulated first 250 are clear. A real time study, gauge verification and approval of staffing and supply are still needed for the second pickup. The [additional sign-off and audit controls](Module04/actions.sql) run in the technical tests. The presentation remains the reviewed version.
+
+## Team and documentation
+
+Gaber owns the customer decision and Nassar presents operations. Lyon checks quality, Mohamed analyzes the queue, Adam maintains reporting and Mahmoud evaluates storage and capacity. [Contributions and version history](docs/INTEGRATION.md) · [Project hub](docs/PROJECT-HUB.md) · [Original module outline](docs/MODULE-OUTLINE.md)
+
+AI tools assisted with scenario design, code, documentation, tests, module integration and presentation design. The linked inputs and verification commands let the team inspect the results independently.

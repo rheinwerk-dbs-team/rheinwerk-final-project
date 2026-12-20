@@ -3,3 +3,5 @@
 my-pilot*/
 __pycache__/
 .venv/
+*.sqlite
+*.sqlite-*
